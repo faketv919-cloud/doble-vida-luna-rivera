@@ -1,0 +1,106 @@
+== inventario.py (lista) ==
+  [OK] agregar un objeto normal
+  [OK] un nombre vacío se rechaza
+  [OK] algo que no es texto se rechaza
+  [OK] con 6 objetos ya no cabe otro
+  [OK] buscar algo que no está devuelve None
+  [OK] tiene_objeto encuentra lo que sí está
+  [OK] quitar algo que no está devuelve False y no cambia nada
+== historial.py (pila para deshacer, del Checkpoint 2) ==
+  [OK] deshacer con la pila vacía devuelve None
+  [OK] consultar el tope de una pila vacía devuelve None
+  [OK] el tope es la ÚLTIMA acción (LIFO)
+  [OK] deshacer saca primero la más reciente
+  [OK] deshacer 0 acciones no saca nada
+  [OK] deshacer -2 acciones no saca nada
+  [OK] pedir deshacer más de las que hay saca todas
+  [OK] la pila no pasa de 40 (se borra la del fondo)
+  [OK] contar acciones de un tipo
+  [OK] ultimas_acciones da de la más reciente a la más vieja
+== eventos.py (colas) ==
+  [OK] los eventos salen en orden de llegada (FIFO)
+  [OK] al deshacer, el evento vuelve AL FRENTE de la cola
+  [OK] procesar con la cola de eventos vacía devuelve None
+  [OK] devolver None no mete nada a la cola
+  [OK] sacar de una cola de diálogos vacía devuelve None
+  [OK] el primer diálogo que entra es el primero que sale
+  [OK] se atiende al primero de la fila
+  [OK] atender con la fila vacía devuelve None
+== mazmorra.py (recursión) ==
+  [OK] el backstage tiene 7 salas (1 + 2 + 4)
+  [OK] la profundidad es 2
+  [OK] tiene 6 conexiones (un árbol de 7 nodos tiene 6 aristas)
+  [OK] la Peluca quedó en el Camerino de Luna
+  [OK] si faltan nombres para un nivel se lanza ValueError
+== grafo.py (clase Grafo genérica) ==
+  [OK] sirve para cualquier grafo, no solo el mapa (6 vértices, 5 aristas)
+  [OK] no repite una arista agregada dos veces
+  [OK] vecinos de un vértice que no existe devuelve [] (sin KeyError)
+  [OK] BFS encuentra la ruta con menos saltos (A-D directo)
+  [OK] BFS entre zonas que no se tocan devuelve None
+  [OK] BFS con un vértice que no existe devuelve None
+  [OK] BFS con un bloqueo busca otra ruta (A-B-C-D)
+  [OK] ruta alternativa evita un vértice si se puede
+  [OK] si no hay alternativa devuelve la normal
+  [OK] DFS desde un vértice que no existe devuelve []
+  [OK] zonas aisladas: hay 2 (A-B-C-D y X-Y)
+  [OK] en un grafo dirigido la arista va en un solo sentido
+== mundo.py (el mapa hecho con Grafo) ==
+  [OK] el mapa tiene 13 salas y 15 aristas
+  [OK] es no dirigido: si A es vecina de B, B es vecina de A
+  [OK] en el backstage cada puerta queda en la pared opuesta de la otra sala
+  [OK] BFS: Casa -> Escenario en 6 puertas
+  [OK] BFS no pasa por una sala con candado
+  [OK] BFS sí puede LLEGAR a la sala con candado (la estrella guía te lleva a la puerta)
+  [OK] DFS con los candados cerrados solo llega a las 5 salas de afuera
+  [OK] con los candados cerrados el mapa queda en 3 zonas aisladas
+  [OK] si Vic está en la sala destino no se evita (hay que llegar)
+  [OK] si Vic está en la única entrada, no hay alternativa y se usa la normal
+  [OK] ruta alternativa al Escenario por el Sótano si Vic está en Maquillaje
+== misiones.py (árbol y sus recorridos) ==
+  [OK] hay 9 misiones y la altura es 5
+  [OK] al inicio solo está disponible la raíz
+  [OK] completar una misión bloqueada falla y dice cuál falta
+  [OK] completar una misión que no existe falla
+  [OK] completar la raíz funciona
+  [OK] completarla otra vez falla (ya estaba completada)
+  [OK] al completar la raíz se desbloquean sus 2 hijas
+  [OK] preorden: la raíz va primero y con nivel 0
+  [OK] bitácora (preorden con sangría): 9 líneas, la raíz marcada [X]
+  [OK] postorden: la raíz va al final
+  [OK] fama por rama (postorden) solo suma lo completado
+  [OK] por niveles: 6 etapas, la 2 tiene el pase y las gafas
+  [OK] recorridos de un árbol vacío devuelven listas vacías
+  [OK] buscar_mision encuentra una hoja profunda
+== vic.py (árbol de decisión) ==
+  [OK] {'mia_en_sala': False} -> Patrullar
+  [OK] {'mia_en_sala': False, 'pista': True} -> Rastrear con BFS
+  [OK] Mia en la sala, sin gafas -> Seguirla en secreto
+  [OK] {'gafas': True} -> Ignorarla
+  [OK] {'mia_es_luna': True} -> Tomarle fotos
+  [OK] {'mia_es_luna': True, 'guardia': True} -> Esconderse
+  [OK] {'mia_es_luna': True, 'bateria': 10} -> Ir a cargar la cámara
+  [OK] {'mia_es_luna': True, 'bateria': 20} -> Tomarle fotos
+  [OK] Vic hace como máximo 4 preguntas (altura 4) y aquí hizo 4
+  [OK] con una situación vacía (todo False) patrulla
+  [OK] con el árbol vacío (None) patrulla
+== estados.py (diccionario del mundo) ==
+  [OK] las claves son tuplas (tipo, nombre)
+  [OK] consultar con .get() una clave que no existe da None, no KeyError
+  [OK] .get() con valor por defecto
+  [OK] actualizar una clave cambia su valor
+  [OK] insertar una clave nueva agrega una entrada
+  [OK] eliminar una clave que sí existe la borra
+  [OK] eliminar una clave que no existe devuelve False (sin KeyError)
+  [OK] filtrar_estado da solo las puertas
+  [OK] filtrar un tipo que no existe da {}
+  [OK] resumen_estado cuenta puertas, objetos y salas
+  [OK] salas_bloqueadas solo devuelve las puertas cerradas
+== consola.py (menú: texto, 0, negativos y fuera de rango) ==
+  [OK] texto, vacío, negativo, 0 y fuera de rango se rechazan hasta que llega uno válido
+  [OK] 0 se acepta cuando está en el rango (0 = volver)
+  [OK] si se acaba la entrada (Ctrl+Z) no truena: devuelve None
+  [OK] elegir de una lista con 0 regresa sin elegir
+  [OK] el menú completo termina sin error con entradas inválidas y 0
+
+94/94 pruebas OK

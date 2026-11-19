@@ -1,0 +1,37 @@
+graph mapa {
+  graph [bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7, fontname="Helvetica", label="Mapa de Bahia Estelar: objeto Grafo (lista de adyacencia, no dirigido)\n13 vertices, 15 aristas. Doble borde = sala con candado (su estado esta en el diccionario)", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, penwidth=1.5];
+  edge [penwidth=2, color="#5d4a7a"];
+  subgraph cluster_afuera { label="Afuera (tiene ciclos)"; style="rounded,dashed"; color="#ff4fa3";
+    "Casa de Mia" [fillcolor="#ffd1e6"];
+    "Plaza Estelar" [fillcolor="#ffd1e6"];
+    "Centro Comercial" [fillcolor="#ffd1e6"];
+    "Playa Bahía" [fillcolor="#ffd1e6"];
+    "Entrada del Estadio" [fillcolor="#ffd1e6"];
+  }
+  subgraph cluster_estadio { label="Backstage: arbol generado con recursion + 2 aristas al Escenario (camino alternativo)"; style="rounded,dashed"; color="#7b3fe4";
+    "Puerta de Servicio" [fillcolor="#e9ddfb", peripheries=2];
+    "Pasillo de Camerinos" [fillcolor="#e9ddfb"];
+    "Camerino de Luna" [fillcolor="#e9ddfb"];
+    "Sala de Maquillaje" [fillcolor="#e9ddfb"];
+    "Sótano de Utilería" [fillcolor="#e9ddfb"];
+    "Almacén de Cables" [fillcolor="#e9ddfb"];
+    "Cabina de Sonido" [fillcolor="#e9ddfb"];
+    "Escenario" [fillcolor="#e9ddfb", peripheries=2];
+  }
+  "Casa de Mia" -- "Plaza Estelar";
+  "Plaza Estelar" -- "Centro Comercial";
+  "Plaza Estelar" -- "Playa Bahía";
+  "Plaza Estelar" -- "Entrada del Estadio";
+  "Centro Comercial" -- "Entrada del Estadio";
+  "Playa Bahía" -- "Entrada del Estadio";
+  "Entrada del Estadio" -- "Puerta de Servicio";
+  "Puerta de Servicio" -- "Pasillo de Camerinos";
+  "Puerta de Servicio" -- "Sótano de Utilería";
+  "Pasillo de Camerinos" -- "Camerino de Luna";
+  "Pasillo de Camerinos" -- "Sala de Maquillaje";
+  "Sala de Maquillaje" -- "Escenario";
+  "Sótano de Utilería" -- "Almacén de Cables";
+  "Sótano de Utilería" -- "Cabina de Sonido";
+  "Cabina de Sonido" -- "Escenario";
+}

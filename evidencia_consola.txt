@@ -1,0 +1,538 @@
+Salida real de: python main.py consola  (las respuestas escritas aparecen después de cada pregunta)
+
+=== Doble Vida: Luna Rivera · menú de consola ===
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: hola
+  'hola' no es un número. Escribe un número del 0 al 12.
+Opción: -1
+  -1 está fuera de rango. Elige del 0 al 12.
+Opción: 15
+  15 está fuera de rango. Elige del 0 al 12.
+Opción: 
+  No escribiste nada. Escribe un número del 0 al 12.
+Opción: 1
+
+--- Ver el mapa (lista de adyacencia) ---
+Mapa: 13 salas y 15 puertas (lista de adyacencia)
+  Casa de Mia: Plaza Estelar
+  Plaza Estelar: Casa de Mia, Centro Comercial, Playa Bahía, Entrada del Estadio
+  Centro Comercial: Plaza Estelar, Entrada del Estadio
+  Playa Bahía: Plaza Estelar, Entrada del Estadio
+  Entrada del Estadio: Plaza Estelar, Centro Comercial, Playa Bahía, Puerta de Servicio
+  Puerta de Servicio  [cerrada]: Entrada del Estadio, Pasillo de Camerinos, Sótano de Utilería
+  Pasillo de Camerinos: Puerta de Servicio, Camerino de Luna, Sala de Maquillaje
+  Camerino de Luna: Pasillo de Camerinos
+  Sala de Maquillaje: Pasillo de Camerinos, Escenario
+  Sótano de Utilería: Puerta de Servicio, Almacén de Cables, Cabina de Sonido
+  Almacén de Cables: Sótano de Utilería
+  Cabina de Sonido: Sótano de Utilería, Escenario
+  Escenario  [cerrada]: Sala de Maquillaje, Cabina de Sonido
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 4
+
+--- Zonas aisladas con las puertas cerradas (DFS) ---
+Puertas cerradas: Puerta de Servicio, Escenario
+El mapa queda en 3 zona(s):
+  Zona 1: Casa de Mia, Plaza Estelar, Centro Comercial, Entrada del Estadio, Playa Bahía
+  Zona 2: Pasillo de Camerinos, Camerino de Luna, Sala de Maquillaje
+  Zona 3: Sótano de Utilería, Almacén de Cables, Cabina de Sonido
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 2
+
+--- Ruta más corta entre dos salas (BFS) ---
+¿Desde qué sala?
+   1. Casa de Mia
+   2. Plaza Estelar
+   3. Centro Comercial
+   4. Playa Bahía
+   5. Entrada del Estadio
+   6. Puerta de Servicio
+   7. Pasillo de Camerinos
+   8. Camerino de Luna
+   9. Sala de Maquillaje
+  10. Sótano de Utilería
+  11. Almacén de Cables
+  12. Cabina de Sonido
+  13. Escenario
+Elige (1 a 13, 0 para volver): 1
+¿Hasta qué sala?
+   1. Casa de Mia
+   2. Plaza Estelar
+   3. Centro Comercial
+   4. Playa Bahía
+   5. Entrada del Estadio
+   6. Puerta de Servicio
+   7. Pasillo de Camerinos
+   8. Camerino de Luna
+   9. Sala de Maquillaje
+  10. Sótano de Utilería
+  11. Almacén de Cables
+  12. Cabina de Sonido
+  13. Escenario
+Elige (1 a 13, 0 para volver): 13
+No hay ruta de Casa de Mia a Escenario: hay una puerta cerrada en medio (Puerta de Servicio, Escenario).
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 7
+
+--- Completar una misión (árbol) ---
+¿Qué misión quieres completar?
+   1. Salir de casa
+   2. Conseguir el pase del Estadio
+   3. Entrar al backstage
+   4. Encontrar la Peluca Dorada
+   5. Transformarse en Luna Rivera
+   6. Firmar 3 autógrafos
+   7. Salir al Escenario
+   8. Recuperar el Micrófono de Luna
+   9. Encontrar las Gafas de sol
+Elige (1 a 9, 0 para volver): 1
+OK: Misión cumplida. Nueva: Conseguir el pase del Estadio, Encontrar las Gafas de sol.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 7
+
+--- Completar una misión (árbol) ---
+¿Qué misión quieres completar?
+   1. Salir de casa
+   2. Conseguir el pase del Estadio
+   3. Entrar al backstage
+   4. Encontrar la Peluca Dorada
+   5. Transformarse en Luna Rivera
+   6. Firmar 3 autógrafos
+   7. Salir al Escenario
+   8. Recuperar el Micrófono de Luna
+   9. Encontrar las Gafas de sol
+Elige (1 a 9, 0 para volver): 2
+OK: Misión cumplida. Nueva: Entrar al backstage.
+Efecto en el mundo: estado[('puerta', 'Puerta de Servicio')] = 'abierta'. BFS y DFS ya pueden pasar por ahí.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 7
+
+--- Completar una misión (árbol) ---
+¿Qué misión quieres completar?
+   1. Salir de casa
+   2. Conseguir el pase del Estadio
+   3. Entrar al backstage
+   4. Encontrar la Peluca Dorada
+   5. Transformarse en Luna Rivera
+   6. Firmar 3 autógrafos
+   7. Salir al Escenario
+   8. Recuperar el Micrófono de Luna
+   9. Encontrar las Gafas de sol
+Elige (1 a 9, 0 para volver): 2
+No se pudo: 'Conseguir el pase del Estadio' ya estaba completada.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 2
+
+--- Ruta más corta entre dos salas (BFS) ---
+¿Desde qué sala?
+   1. Casa de Mia
+   2. Plaza Estelar
+   3. Centro Comercial
+   4. Playa Bahía
+   5. Entrada del Estadio
+   6. Puerta de Servicio
+   7. Pasillo de Camerinos
+   8. Camerino de Luna
+   9. Sala de Maquillaje
+  10. Sótano de Utilería
+  11. Almacén de Cables
+  12. Cabina de Sonido
+  13. Escenario
+Elige (1 a 13, 0 para volver): 1
+¿Hasta qué sala?
+   1. Casa de Mia
+   2. Plaza Estelar
+   3. Centro Comercial
+   4. Playa Bahía
+   5. Entrada del Estadio
+   6. Puerta de Servicio
+   7. Pasillo de Camerinos
+   8. Camerino de Luna
+   9. Sala de Maquillaje
+  10. Sótano de Utilería
+  11. Almacén de Cables
+  12. Cabina de Sonido
+  13. Escenario
+Elige (1 a 13, 0 para volver): 8
+Ruta más corta (5 puertas): Casa de Mia -> Plaza Estelar -> Entrada del Estadio -> Puerta de Servicio -> Pasillo de Camerinos -> Camerino de Luna
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 4
+
+--- Zonas aisladas con las puertas cerradas (DFS) ---
+Puertas cerradas: Escenario
+El mapa queda en 1 zona(s):
+  Zona 1: Casa de Mia, Plaza Estelar, Centro Comercial, Entrada del Estadio, Playa Bahía, Puerta de Servicio, Pasillo de Camerinos, Camerino de Luna, Sala de Maquillaje, Sótano de Utilería, Almacén de Cables, Cabina de Sonido
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 6
+
+--- Ver las misiones (preorden con sangría y por niveles) ---
+Bitácora (recorrido PREORDEN con sangría):
+  [X] Salir de casa
+      [X] Conseguir el pase del Estadio
+          [ ] Entrar al backstage
+              [ ] Encontrar la Peluca Dorada
+                  [ ] Transformarse en Luna Rivera
+                      [ ] Firmar 3 autógrafos
+                      [ ] Salir al Escenario
+              [ ] Recuperar el Micrófono de Luna
+      [ ] Encontrar las Gafas de sol
+Etapas (recorrido POR NIVELES):
+  Etapa 1: Salir de casa
+  Etapa 2: Conseguir el pase del Estadio, Encontrar las Gafas de sol
+  Etapa 3: Entrar al backstage
+  Etapa 4: Encontrar la Peluca Dorada, Recuperar el Micrófono de Luna
+  Etapa 5: Transformarse en Luna Rivera
+  Etapa 6: Firmar 3 autógrafos, Salir al Escenario
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 8
+
+--- Fama por rama (postorden) ---
+Fama por rama (recorrido POSTORDEN: primero los hijos y al final el nodo):
+  Conseguir el pase del Estadio: 10 de 120
+  Encontrar las Gafas de sol: 0 de 10
+  Total: 15 de 135
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 9
+
+--- Consultar una clave del estado (.get) ---
+Tipo (puerta, cofre, objeto, visitada, mia, vic, fans, sofi): puerta
+Nombre (por ejemplo Escenario, forma, bateria): Escenario
+estado.get(('puerta', 'Escenario')) = 'cerrada'
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 9
+
+--- Consultar una clave del estado (.get) ---
+Tipo (puerta, cofre, objeto, visitada, mia, vic, fans, sofi): objeto
+Nombre (por ejemplo Escenario, forma, bateria): Luna
+La clave ('objeto', 'Luna') no existe. estado.get() devuelve None en vez de dar KeyError.
+  Claves del tipo 'objeto': Camerino de Luna, Sala de Maquillaje, Almacén de Cables, Cabina de Sonido
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 10
+
+--- Resumen y filtro del estado ---
+  puertas abiertas: 1
+  puertas cerradas: 1
+  objetos sin recoger: 4
+  salas visitadas: 1
+  forma: Mia
+  corazones: 3
+  autógrafos: 0
+¿Qué tipo quieres filtrar? (puerta, objeto, vic...): vic
+  vic:activo = False
+  vic:sala = 'Entrada del Estadio'
+  vic:bateria = 100
+  vic:chisme = False
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 11
+
+--- Eliminar una clave del estado ---
+Tipo de la clave a eliminar: objeto
+Nombre de la clave a eliminar: Camerino de Luna
+Se eliminó ('objeto', 'Camerino de Luna'). (Se puede deshacer con la opción 12.)
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 11
+
+--- Eliminar una clave del estado ---
+Tipo de la clave a eliminar: objeto
+Nombre de la clave a eliminar: Camerino de Luna
+La clave ('objeto', 'Camerino de Luna') no existe: no se eliminó nada.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 5
+
+--- Abrir o cerrar una puerta con candado (diccionario + pila) ---
+¿Qué puerta con candado?
+   1. Puerta de Servicio
+   2. Escenario
+Elige (1 a 2, 0 para volver): 0
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 5
+
+--- Abrir o cerrar una puerta con candado (diccionario + pila) ---
+¿Qué puerta con candado?
+   1. Puerta de Servicio
+   2. Escenario
+Elige (1 a 2, 0 para volver): 2
+estado[('puerta', 'Escenario')] = 'abierta'. (Se guardó en la pila: la opción 12 lo puede deshacer.)
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 12
+
+--- Deshacer cambios (pila) ---
+¿Cuántos cambios deshacer? (1 a 2, 0 para volver): abc
+  'abc' no es un número. Escribe un número del 0 al 2.
+¿Cuántos cambios deshacer? (1 a 2, 0 para volver): -2
+  -2 está fuera de rango. Elige del 0 al 2.
+¿Cuántos cambios deshacer? (1 a 2, 0 para volver): 9
+  9 está fuera de rango. Elige del 0 al 2.
+¿Cuántos cambios deshacer? (1 a 2, 0 para volver): 2
+  Deshecho: Escenario: cerrada -> abierta
+  Deshecho: eliminar objeto:Camerino de Luna
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 9
+
+--- Consultar una clave del estado (.get) ---
+Tipo (puerta, cofre, objeto, visitada, mia, vic, fans, sofi): puerta
+Nombre (por ejemplo Escenario, forma, bateria): Escenario
+estado.get(('puerta', 'Escenario')) = 'cerrada'
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+ 0. Salir
+Opción: 0
+¡Hasta luego!

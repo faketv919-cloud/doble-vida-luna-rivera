@@ -1,0 +1,25 @@
+digraph integracion {
+  graph [bgcolor="white", pad=0.3, fontname="Helvetica", rankdir=LR, label="Como trabajan juntas las estructuras", labelloc=t, fontsize=16, nodesep=0.45, ranksep=1.0];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, penwidth=1.5];
+  edge [fontname="Helvetica", fontsize=10, color="#7b3fe4"];
+  arbol [label="ARBOL de misiones\n(misiones.py)", fillcolor="#ffd23f"];
+  dic [label="DICCIONARIO del mundo\n(estados.py)", fillcolor="#ffc2e2"];
+  grafo [label="GRAFO del mapa\nBFS / DFS (grafo.py)", fillcolor="#e9ddfb"];
+  vic [label="ARBOL DE DECISION\nVic Flash (vic.py)", fillcolor="#ffd1e6"];
+  pila [label="PILA historial\nZ / X deshacen", fillcolor="#d6f1ff"];
+  cola [label="COLA de eventos\n(eventos.py)", fillcolor="#d6f1ff"];
+  lista [label="LISTA inventario", fillcolor="#e5f4e4"];
+  rec [label="RECURSION\nbackstage (mazmorra.py)", fillcolor="#e5f4e4"];
+  rec -> grafo [label="agrega 7 salas"];
+  lista -> dic [label="el Pase abre\nla puerta"];
+  dic -> grafo [label="puertas cerradas =\nvertices bloqueados"];
+  grafo -> arbol [label="BFS: ruta a la sala\nde la mision"];
+  arbol -> dic [label="completar mision activa a Vic\ny abre el Escenario"];
+  dic -> vic [label="forma de Mia, bateria,\nchisme"];
+  grafo -> vic [label="BFS: pista (distancia)\ny persecucion"];
+  vic -> dic [label="foto = -1 corazon"];
+  cola -> dic [label="eventos cambian\nbateria, fama, chisme"];
+  pila -> dic [label="deshacer restaura\nclaves y objetos"];
+  pila -> cola [label="el evento vuelve\nal frente"];
+  vic -> grafo [label="su sala se evita:\nruta alternativa"];
+}

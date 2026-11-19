@@ -1,0 +1,30 @@
+digraph vic {
+  graph [bgcolor="white", pad=0.3, fontname="Helvetica", label="ARBOL DE DECISION de Vic Flash (altura 4, 6 preguntas, 7 decisiones)", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=11];
+  n1 [label="¿Mia está en mi sala?", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n2 [label="¿Mia es Luna Rivera?", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n3 [label="¿La batería está baja (< 20)?", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n4 [label="Ir a cargar la cámara", shape=box, style="filled", fillcolor="#ffd23f"];
+  n5 [label="¿Hay un guardia en la sala?", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n6 [label="Esconderse", shape=box, style="filled", fillcolor="#ffd23f"];
+  n7 [label="Tomarle fotos", shape=box, style="filled", fillcolor="#ffd23f"];
+  n5 -> n6 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n5 -> n7 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+  n3 -> n4 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n3 -> n5 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+  n8 [label="¿Mia trae las Gafas de sol?", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n9 [label="Ignorarla", shape=box, style="filled", fillcolor="#ffd23f"];
+  n10 [label="Seguirla en secreto", shape=box, style="filled", fillcolor="#ffd23f"];
+  n8 -> n9 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n8 -> n10 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+  n2 -> n3 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n2 -> n8 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+  n11 [label="¿Tengo una pista? (a 2 salas o menos)", shape=box, style="rounded,filled", fillcolor="#ffc2e2"];
+  n12 [label="Rastrear con BFS", shape=box, style="filled", fillcolor="#ffd23f"];
+  n13 [label="Patrullar", shape=box, style="filled", fillcolor="#ffd23f"];
+  n11 -> n12 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n11 -> n13 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+  n1 -> n2 [label=" si", color="#2b9348", fontcolor="#2b9348"];
+  n1 -> n11 [label=" no", color="#c0392b", fontcolor="#c0392b"];
+}

@@ -1,0 +1,22 @@
+digraph misiones {
+  graph [bgcolor="white", pad=0.3, fontname="Helvetica", label="ARBOL de misiones (9 nodos, altura 5)\nUna mision se desbloquea cuando su padre esta completo. Entre parentesis: sala y fama", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fillcolor="#ffd1e6", fontname="Helvetica", fontsize=12];
+  edge [color="#7b3fe4", penwidth=1.6];
+  "Salir de casa" [label="Salir de casa\n(Plaza Estelar, +5 fama)"];
+  "Salir de casa" -> "Conseguir el pase del Estadio";
+  "Conseguir el pase del Estadio" [label="Conseguir el pase del Estadio\n(Centro Comercial, +10 fama)"];
+  "Conseguir el pase del Estadio" -> "Entrar al backstage";
+  "Entrar al backstage" [label="Entrar al backstage\n(Puerta de Servicio, +10 fama)"];
+  "Entrar al backstage" -> "Encontrar la Peluca Dorada";
+  "Encontrar la Peluca Dorada" [label="Encontrar la Peluca Dorada\n(Camerino de Luna, +15 fama)"];
+  "Encontrar la Peluca Dorada" -> "Transformarse en Luna Rivera";
+  "Transformarse en Luna Rivera" [label="Transformarse en Luna Rivera\n(Camerino de Luna, +20 fama)"];
+  "Transformarse en Luna Rivera" -> "Firmar 3 autógrafos";
+  "Firmar 3 autógrafos" [label="Firmar 3 autógrafos\n(Pasillo de Camerinos, +20 fama)"];
+  "Transformarse en Luna Rivera" -> "Salir al Escenario";
+  "Salir al Escenario" [label="Salir al Escenario\n(Escenario, +30 fama)"];
+  "Entrar al backstage" -> "Recuperar el Micrófono de Luna";
+  "Recuperar el Micrófono de Luna" [label="Recuperar el Micrófono de Luna\n(Cabina de Sonido, +15 fama)"];
+  "Salir de casa" -> "Encontrar las Gafas de sol";
+  "Encontrar las Gafas de sol" [label="Encontrar las Gafas de sol\n(Playa Bahía, +10 fama)"];
+}
