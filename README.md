@@ -64,7 +64,7 @@ No hay que instalar nada: tkinter viene con Python. Si una computadora no tiene 
 
 BFS da la ruta más corta porque revisa por niveles con una cola: primero todo lo que está a 1 puerta, luego a 2... DFS usa la pila de llamadas (recursión) y se va al fondo de una rama antes de regresar.
 
-![Grafo del mapa](diagrama/mapa_grafo.png)
+![Grafo del mapa](mapa_grafo.png)
 
 ### Árbol de misiones (`misiones.py`)
 
@@ -85,11 +85,11 @@ BFS da la ruta más corta porque revisa por niveles con una cola: primero todo l
 | `misiones_disponibles` | La estrella guía y Estrellita saben qué misión sigue. | O(n) |
 | `completar_mision` | Valida que exista, que no esté hecha y que su padre sí lo esté. | O(n) por la búsqueda |
 
-![Árbol de misiones](diagrama/arbol_misiones.png)
+![Árbol de misiones](arbol_misiones.png)
 
 El árbol de decisión de Vic (`vic.py`) es otro árbol: 6 preguntas y 7 decisiones. `decidir` baja un solo camino, así que es O(h) con h = 4.
 
-![Árbol de decisión de Vic](diagrama/arbol_vic.png)
+![Árbol de decisión de Vic](arbol_vic.png)
 
 ### Diccionario del estado del mundo (`estados.py`)
 
@@ -121,7 +121,7 @@ El árbol de decisión de Vic (`vic.py`) es otro árbol: 6 preguntas y 7 decisio
 
 ## Cómo trabajan juntas
 
-![Integración](diagrama/integracion.png)
+![Integración](integracion.png)
 
 1. **Lista → diccionario → grafo:** si tienes el Pase en el inventario, `("puerta", "Puerta de Servicio")` cambia a `"abierta"`. Desde ese momento BFS y DFS pueden pasar por ahí y el mapa pasa de 3 zonas aisladas a 1.
 2. **Árbol → grafo:** la misión disponible dice a qué sala ir. BFS calcula la ruta y la estrella dorada marca la siguiente puerta.
@@ -164,39 +164,40 @@ Todo está probado en `pruebas.py`.
 
 ## Evidencia
 
-- `evidencia/evidencia_pruebas.txt`: salida de `python pruebas.py` (94/94).
-- `evidencia/evidencia_consola.txt`: sesión del menú de consola con entradas inválidas (`hola`, `-1`, `15`, vacío), una ruta imposible, una misión bloqueada y otra repetida, una clave inexistente y deshacer.
+- `evidencia_pruebas.txt`: salida de `python pruebas.py` (94/94).
+- `evidencia_consola.txt`: sesión del menú de consola con entradas inválidas (`hola`, `-1`, `15`, vacío), una ruta imposible, una misión bloqueada y otra repetida, una clave inexistente y deshacer.
 - Mientras se juega, la terminal muestra cada operación: `[PILA] push ...`, `[COLA] popleft evento ...`, `[BFS] ...`, `[DFS] ...`, `[DICCIONARIO] actualizar ...`, `[ARBOL] ...`.
 
 ### Capturas de una partida completa
 
 | | |
 |---|---|
-| ![Inicio](evidencia/capturas/01_inicio.png) | ![Árbol de misiones](evidencia/capturas/02_misiones.png) |
-| ![Vic sigue a Mia](evidencia/capturas/03_vic.png) | ![Diccionario del mundo](evidencia/capturas/04_diccionario.png) |
-| ![Vic toma una foto](evidencia/capturas/05_foto_vic.png) | ![Victoria](evidencia/capturas/06_victoria.png) |
+| ![Inicio](01_inicio.png) | ![Árbol de misiones](02_misiones.png) |
+| ![Vic sigue a Mia](03_vic.png) | ![Diccionario del mundo](04_diccionario.png) |
+| ![Vic toma una foto](05_foto_vic.png) | ![Victoria](06_victoria.png) |
 
 ## Archivos
 
-```
-doble_vida/
-├── main.py          ventana, teclado y ciclo del juego (une todo)
-├── consola.py       menú de texto con validación de entradas
-├── grafo.py         clase Grafo genérica: BFS, DFS, zonas, ruta alternativa
-├── mundo.py         el mapa de Bahía Estelar (una instancia de Grafo)
-├── misiones.py      árbol de misiones y sus recorridos
-├── vic.py           árbol de decisión de Vic Flash
-├── estados.py       diccionario del estado del mundo y sus funciones
-├── historial.py     pila de acciones (deshacer)
-├── eventos.py       colas: eventos, diálogos y fans
-├── mazmorra.py      backstage generado con recursión
-├── inventario.py    lista del inventario
-├── consejos.py      pistas de Estrellita
-├── graficos.py, escenas.py, pantallas.py, lienzo.py   dibujo
-├── pruebas.py
-├── diagrama/        grafo, árboles e integración (.dot y .png)
-└── evidencia/      pruebas, sesión de consola y capturas/
-```
+Todo está en la carpeta principal del repositorio:
+
+| Archivos | Qué son |
+|---|---|
+| `main.py` | ventana, teclado y ciclo del juego (une todo) |
+| `consola.py` | menú de texto con validación de entradas |
+| `grafo.py` | clase Grafo genérica: BFS, DFS, zonas aisladas, ruta alternativa |
+| `mundo.py` | el mapa de Bahía Estelar (una instancia de Grafo) |
+| `misiones.py` | árbol de misiones y sus recorridos |
+| `vic.py` | árbol de decisión de Vic Flash |
+| `estados.py` | diccionario del estado del mundo y sus funciones |
+| `historial.py` | pila de acciones (deshacer) |
+| `eventos.py` | colas: eventos, diálogos y fans |
+| `mazmorra.py` | backstage generado con recursión |
+| `inventario.py` | lista del inventario |
+| `consejos.py` | pistas de Estrellita |
+| `graficos.py`, `escenas.py`, `pantallas.py`, `lienzo.py` | dibujo |
+| `pruebas.py` | 94 pruebas automáticas |
+| `mapa_grafo`, `arbol_misiones`, `arbol_vic`, `integracion` (`.dot` y `.png`) | diagramas del grafo, los árboles y la integración |
+| `evidencia_pruebas.txt`, `evidencia_consola.txt`, `01_inicio.png` a `06_victoria.png` | evidencia de ejecución |
 
 ## Aportes
 
