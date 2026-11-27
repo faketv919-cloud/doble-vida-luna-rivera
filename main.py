@@ -2,7 +2,9 @@
 main.py - Doble Vida: Luna Rivera (Checkpoint 3).
 
 Archivo central: abre la ventana, lee el teclado y une todas las estructuras:
-    inventario.py -> LISTA      objetos de Mia (barra de abajo)
+    inventario.py -> LISTA ordenada + BUSQUEDA BINARIA  objetos de Mia (barra de abajo)
+    combate.py    -> COLA de turnos  duelo contra Vic Flash
+    ranking.py    -> ORDENAMIENTO    ranking de fama al terminar
     historial.py  -> PILA       historial de acciones: Z deshace (viene del CP2)
     eventos.py    -> COLAS      eventos del mapa (CP2), dialogos y fila de fans
     mazmorra.py   -> RECURSION  genera el backstage del estadio (CP2)
@@ -35,7 +37,9 @@ from estados import crear_estado_mundo, eliminar_clave, salas_bloqueadas, texto_
 from eventos import (EVENTOS_INICIALES, atender_fan, crear_cola, crear_cola_eventos, crear_fila_fans,
                      devolver_evento, encolar_dialogo, procesar_evento, siguiente_dialogo)
 from historial import deshacer_multiples, deshacer_ultima, registrar_accion
-from inventario import agregar_objeto, quitar_objeto, tiene_objeto
+import combate
+import ranking
+from inventario import agregar_objeto, busqueda_binaria, quitar_objeto, tiene_objeto
 from misiones import bitacora, buscar_mision, completar_mision, crear_arbol_misiones, misiones_disponibles
 from mundo import SALAS_CON_CANDADO, crear_mundo, puerta_hacia
 from vic import CARGAR, ESCONDERSE, FOTOS, IGNORAR, PATRULLAR, RASTREAR, SEGUIR, crear_arbol_vic, decidir
@@ -152,6 +156,8 @@ class Juego:
         self.chispas = []
         self.invulnerable = 0
         self.flash = 0
+        self.duelo = None
+        self.ranking_info = None
         self.guia = {"x": 340, "y": 350}
         self.burbuja = None
         self.ultimo_progreso = self.tiempo
@@ -172,6 +178,8 @@ class Juego:
     def terminar(self, gano):
         self.pantalla = "victoria" if gano else "derrota"
         self.segundos = (self.tiempo - self.inicio) // 30
+        self.duelo = None
+        self.guardar_en_ranking(gano)
         self.c.delete("all")
         if gano:
             registrar("FIN", "Luna Rivera salió al escenario. ¡Victoria!")
@@ -179,6 +187,19 @@ class Juego:
         else:
             registrar("FIN", "Vic Flash descubrió el secreto.")
             pantallas.fondo_derrota(self.c)
+
+    def guardar_en_ranking(self, gano):
+        """Agrega esta partida al ranking (ordenamiento por insercion) y lo guarda."""
+        partidas, aviso = ranking.cargar_ranking()
+        nombre = "Partida " + str(len(partidas) + 1)
+        fama = pantallas.fama_total(self)
+        ordenado, posicion, comparaciones = ranking.agregar_partida(partidas, nombre, fama, self.segundos, gano)
+        guardado, mensaje = ranking.guardar_ranking(ordenado)
+        self.ranking_info = {"lista": ordenado[:ranking.MOSTRAR], "posicion": posicion, "nombre": nombre,
+                             "comparaciones": comparaciones, "total": len(ordenado),
+                             "mensaje": aviso if guardado else mensaje}
+        registrar("ORDENAMIENTO", f"insercion: '{nombre}' ({fama} de fama) quedo en el lugar {posicion} de "
+                                  f"{len(ordenado)} con {comparaciones} comparaciones")
 
     # ------------------------------------------------------------ teclado
 
@@ -199,6 +220,9 @@ class Juego:
                 self.ir_a_titulo()
             return
         if self.transicion is not None:
+            return
+        if self.duelo is not None:
+            self.tecla_duelo(tecla)
             return
         if self.dialogo is not None:
             if tecla in ("space", "return", "e"):
@@ -260,6 +284,7 @@ class Juego:
     def actualizar(self):
         if self.flash > 0:
             self.flash -= 1     # el destello blanco dura pocos cuadros aunque haya dialogo
+        self.avisos = [a for a in self.avisos if self.tiempo - a["t"] < 110]
         if self.transicion is not None:
             self.transicion["t"] += 1
             if self.transicion["t"] == 9:
@@ -270,6 +295,9 @@ class Juego:
                 self.entrar_sala(destino, desde)
             if self.transicion is not None and self.transicion["t"] >= 18:
                 self.transicion = None
+            return
+        if self.duelo is not None:
+            self.avanzar_duelo()        # durante el duelo el mundo espera
             return
         if self.dialogo is None and self.dialogos:
             self.avanzar_dialogo()
@@ -282,7 +310,6 @@ class Juego:
         if self.invulnerable > 0:
             self.invulnerable -= 1
         self.chispas = [ch for ch in self.chispas if self.tiempo - ch[2] < 24]
-        self.avisos = [a for a in self.avisos if self.tiempo - a["t"] < 110]
 
     # ------------------------------------------------------------ salas y puertas
 
@@ -353,7 +380,10 @@ class Juego:
     def abrir_candado(self, destino):
         """Revisa si se puede abrir una puerta con candado. Cambia el estado en el diccionario."""
         if destino == "Puerta de Servicio":
-            if tiene_objeto(self.inventario, "Pase backstage"):
+            indice, comparaciones = busqueda_binaria(self.inventario, "Pase backstage")
+            registrar("BUSQUEDA", f"binaria 'Pase backstage' en {self.inventario}: {comparaciones} comparaciones")
+            if indice is not None:
+                self.avisar(f"Búsqueda binaria: encontraste el Pase en {comparaciones} comparaciones.", "#7fd0ff")
                 self.cambiar_estado(("puerta", "Puerta de Servicio"), "abierta")
                 self.avisar("Usaste el Pase backstage: la puerta se abrió.", g.DORADO)
                 return True
@@ -660,8 +690,8 @@ class Juego:
     def perder_secreto(self, motivo):
         """Quita un corazon de SECRETO y explica por que, para que no se repita."""
         explicaciones = {
-            "foto": "Perdiste 1 corazón de SECRETO: Vic le tomó una foto a Luna Rivera. Consejo: siendo Luna "
-                    "aléjate de Vic (cruza una puerta o presiona Z). Junto a un guardia Vic se esconde.",
+            "foto": "Perdiste 1 corazón de SECRETO: Vic ganó el duelo y le tomó una foto a Luna. Consejo: en el "
+                    "duelo usa tus objetos (gafas, estuche, cable) o huye con el 4. Junto a un guardia Vic se esconde.",
             "transformacion": "Perdiste 1 corazón de SECRETO: Vic te vio transformarte. Consejo: antes de "
                               "presionar T mira el panel de la derecha y espera a que Vic salga del Camerino.",
         }
@@ -827,7 +857,7 @@ class Juego:
         if decision == FOTOS:
             self.caminar_vic(self.mia["x"], self.mia["y"], 3.4)
             if lejos < 44 and self.invulnerable == 0:
-                self.tomar_foto()
+                self.iniciar_duelo()
         elif decision == SEGUIR:
             if lejos > 150:
                 self.caminar_vic(self.mia["x"], self.mia["y"], 2.6)
@@ -905,13 +935,101 @@ class Juego:
         v["paso"] += 0.4
         return lejos
 
-    def tomar_foto(self):
-        bateria = max(0, self.estado.get(("vic", "bateria")) - 35)
-        self.cambiar_estado(("vic", "bateria"), bateria)
-        self.vic["aturdido"] = 45
-        self.avisar("¡FLASH! Vic Flash le tomó una foto a Luna. (-1 secreto)", "#ff6b6b")
-        registrar("ARBOL DECISION", f"Vic tomo una foto. Bateria: {bateria}")
-        self.perder_secreto("foto")
+    # ------------------------------------------------------------ duelo (cola de turnos)
+
+    def iniciar_duelo(self):
+        """Vic alcanzo a Luna: empieza un duelo por turnos."""
+        self.duelo = combate.crear_duelo(self.estado.get(("vic", "bateria"), 100))
+        self.teclas.clear()
+        combate.anotar(self.duelo, "¡Vic Flash te alcanzó! Elige qué hacer (1 a 4).")
+        registrar("COLA", f"duelo: orden de turnos {list(self.duelo['turnos'])}")
+
+    def tecla_duelo(self, tecla):
+        """Lee la tecla del menu del duelo. Cualquier tecla invalida da un mensaje y el duelo sigue."""
+        tecla = tecla.replace("kp_", "")
+        if tecla == "minus":
+            tecla = "-"
+        if tecla in ("shift_l", "shift_r", "caps_lock", "control_l", "control_r"):
+            return
+        duelo = self.duelo
+        if combate.turno_actual(duelo) != "Luna Rivera" or duelo["resultado"] is not None:
+            return                      # todavia no es el turno de Luna
+        if duelo["eligiendo_objeto"]:
+            opcion, error = combate.leer_opcion(tecla, 0, len(self.inventario))
+            if error:
+                combate.anotar(duelo, error + " (0 = volver)")
+                return
+            duelo["eligiendo_objeto"] = False
+            if opcion == 0:
+                combate.anotar(duelo, "Regresas al menú del duelo.")
+                return
+            objeto = self.inventario[opcion - 1]
+            combate.jugar_turno_luna(duelo, 2, self.inventario, objeto)
+        else:
+            opcion, error = combate.leer_opcion(tecla, 1, 4)
+            if error:
+                combate.anotar(duelo, error)
+                return
+            if opcion == 2:
+                if not self.inventario:
+                    combate.anotar(duelo, "Tu inventario está vacío: no hay nada que usar.")
+                    return
+                duelo["eligiendo_objeto"] = True
+                combate.anotar(duelo, "¿Qué objeto? Escribe su número (0 = volver).")
+                return
+            if opcion == 4:
+                self.huir_del_duelo()
+                return
+            combate.jugar_turno_luna(duelo, opcion, self.inventario)
+        registrar("COLA", f"turnos: {list(duelo['turnos'])} | animo {duelo['animo']} | bateria Vic {duelo['bateria']}")
+        duelo["espera"] = 0
+
+    def avanzar_duelo(self):
+        """Cada medio segundo juega el turno del que sigue en la cola (Vic o los fans)."""
+        duelo = self.duelo
+        duelo["espera"] = duelo.get("espera", 0) + 1
+        if duelo["espera"] < 16:
+            return
+        duelo["espera"] = 0
+        if duelo["resultado"] is not None:
+            self.terminar_duelo()
+            return
+        if combate.jugar_turno_siguiente(duelo):
+            registrar("COLA", f"turnos: {list(duelo['turnos'])} | animo {duelo['animo']} | bateria Vic {duelo['bateria']}")
+
+    def huir_del_duelo(self):
+        """Opcion 4: Luna escapa a una sala vecina abierta (vecinos del grafo)."""
+        bloqueadas = salas_bloqueadas(self.estado, SALAS_CON_CANDADO) + ["Escenario"]
+        salidas = [s for s in self.grafo.vecinos(self.sala) if s not in bloqueadas]
+        if not salidas:
+            combate.anotar(self.duelo, "No hay ninguna puerta abierta para huir.")
+            return
+        destino = salidas[0]
+        registrar("GRAFO", f"huir: vecinos abiertos de '{self.sala}' = {salidas} -> '{destino}'")
+        self.duelo = None
+        self.vic["aturdido"] = 40
+        self.avisar(f"Huiste a {destino}. Vic se quedó buscando su lente.", "#bfa2db")
+        registrar_accion(self.historial, "mover", "→ " + destino,
+                         {"desde": self.sala, "hacia": destino, "evento": None, "antes": {}})
+        self.iniciar_transicion(destino, self.sala)
+
+    def terminar_duelo(self):
+        duelo = self.duelo
+        self.duelo = None
+        self.cambiar_estado(("vic", "bateria"), duelo["bateria"])
+        if duelo["resultado"] == "gano":
+            ganados = self.estado.get(("duelos", "ganados"), 0) + 1
+            self.cambiar_estado(("duelos", "ganados"), ganados)
+            self.cambiar_estado(("mia", "fama"), self.estado.get(("mia", "fama"), 0) + 10)
+            self.vic["aturdido"] = 30
+            self.pensar_vic()               # con la bateria baja su arbol decide ir a cargar
+            self.avisar("¡Ganaste el duelo! Vic se va a cargar su cámara. (+10 de fama)", g.DORADO)
+            registrar("COLA", "duelo terminado: gano Luna")
+        else:
+            self.vic["aturdido"] = 60
+            self.avisar("¡FLASH! Vic Flash consiguió su foto. (-1 secreto)", "#ff6b6b")
+            registrar("COLA", "duelo terminado: gano Vic")
+            self.perder_secreto("foto")
 
     # ------------------------------------------------------------ dibujo
 
@@ -927,6 +1045,8 @@ class Juego:
             pantallas.dibujar_panel(c, self)
         if self.transicion is not None:
             pantallas.dibujar_telon(c, self.transicion["t"])
+        if self.duelo is not None:
+            pantallas.dibujar_duelo(c, self)
         if self.flash > 4:
             c.create_rectangle(0, 0, esc.ANCHO, esc.ALTO, fill="#ffffff", outline="", tags="din")
 

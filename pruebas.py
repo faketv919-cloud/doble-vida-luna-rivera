@@ -10,14 +10,21 @@ import io
 import sys
 from contextlib import redirect_stdout
 
+import json
+import os
+import tempfile
+
+import combate
 import consola
+import ranking
 from estados import crear_estado_mundo, eliminar_clave, filtrar_estado, resumen_estado, salas_bloqueadas
 from eventos import (EVENTOS_INICIALES, atender_fan, crear_cola, crear_cola_eventos, crear_fila_fans, devolver_evento,
                      encolar_dialogo, procesar_evento, siguiente_dialogo)
 from grafo import Grafo
 from historial import (LIMITE_HISTORIAL, consultar_ultima, contar_acciones_de_tipo, deshacer_multiples,
                        deshacer_ultima, registrar_accion, ultimas_acciones)
-from inventario import CAPACIDAD_MAXIMA, agregar_objeto, buscar_objeto, quitar_objeto, tiene_objeto
+from inventario import (CAPACIDAD_MAXIMA, agregar_objeto, buscar_objeto, busqueda_binaria, busqueda_lineal,
+                        quitar_objeto, tiene_objeto)
 from mazmorra import calcular_profundidad, contar_salas, crear_backstage, generar_mazmorra, listar_conexiones
 from misiones import (altura, bitacora, buscar_mision, completar_mision, contar_completadas, contar_misiones,
                       crear_arbol_misiones, fama_de_rama, fama_posible, misiones_disponibles, recorrido_por_niveles,
@@ -40,7 +47,7 @@ def comprobar(descripcion, condicion):
     print(f"  [{'OK' if condicion else 'FALLÓ'}] {descripcion}")
 
 
-print("== inventario.py (lista) ==")
+print("== inventario.py (lista ordenada + búsqueda binaria) ==")
 inv = []
 comprobar("agregar un objeto normal", agregar_objeto(inv, "Gafas de sol")[0] and inv == ["Gafas de sol"])
 comprobar("un nombre vacío se rechaza", agregar_objeto(inv, "   ")[0] is False and len(inv) == 1)
@@ -52,6 +59,97 @@ comprobar("buscar algo que no está devuelve None", buscar_objeto(inv, "Paraguas
 comprobar("tiene_objeto encuentra lo que sí está", tiene_objeto(inv, "Gafas de sol"))
 comprobar("quitar algo que no está devuelve False y no cambia nada", quitar_objeto(inv, "Paraguas") is False
           and inv == ["Gafas de sol"])
+orden = []
+for nombre in ["Peluca Dorada", "Cable de micrófono", "Pase backstage", "Gafas de sol", "Estuche de maquillaje"]:
+    agregar_objeto(orden, nombre)
+comprobar("agregar mete cada objeto en su lugar alfabético (la lista siempre queda ordenada)",
+          orden == sorted(orden, key=str.lower))
+comprobar("búsqueda binaria encuentra el primero, el de en medio y el último",
+          [busqueda_binaria(orden, n)[0] for n in (orden[0], orden[2], orden[-1])] == [0, 2, 4])
+comprobar("búsqueda binaria no distingue mayúsculas", busqueda_binaria(orden, "gafas de sol")[0] == 2)
+comprobar("búsqueda binaria en lista vacía: None con 0 comparaciones", busqueda_binaria([], "x") == (None, 0))
+comprobar("búsqueda binaria de algo que no está: None", busqueda_binaria(orden, "Corona")[0] is None)
+comprobar("búsqueda binaria con algo que no es texto no truena", busqueda_binaria(orden, None)[0] is None)
+grande = sorted(f"objeto{i:03d}" for i in range(100))
+_, comp_b = busqueda_binaria(grande, "objeto099")
+_, comp_l = busqueda_lineal(grande, "objeto099")
+comprobar(f"con 100 objetos la binaria usa {comp_b} comparaciones y la lineal {comp_l} (log n contra n)",
+          comp_b <= 7 and comp_l == 100)
+comprobar("quitar con búsqueda binaria deja la lista ordenada", quitar_objeto(orden, "Gafas de sol")
+          and orden == sorted(orden, key=str.lower) and len(orden) == 4)
+
+print("== combate.py (cola de turnos del duelo) ==")
+d = combate.crear_duelo(100)
+comprobar("el duelo empieza con la cola Luna -> Vic -> Fans", list(d["turnos"]) == ["Luna Rivera", "Vic Flash", "Fans"])
+combate.pasar_turno(d)
+comprobar("pasar turno: el del frente sale (popleft) y se forma al final (append)",
+          list(d["turnos"]) == ["Vic Flash", "Fans", "Luna Rivera"])
+d = combate.crear_duelo(100)
+comprobar("texto como opción se rechaza con mensaje", combate.leer_opcion("a", 1, 4) [0] is None)
+comprobar("0, negativo y fuera de rango se rechazan",
+          all(combate.leer_opcion(x, 1, 4)[0] is None for x in ("0", "-", "9", "")))
+comprobar("una opción válida se acepta", combate.leer_opcion("3", 1, 4) == (3, None))
+comprobar("no se puede jugar un turno de Luna si no es su turno",
+          combate.jugar_turno_siguiente(d) is False and combate.turno_actual(d) == "Luna Rivera")
+combate.jugar_ronda(d, 1, [])
+comprobar("una ronda: Luna canta, Vic dispara, los fans animan y vuelve a tocarle a Luna",
+          d["bateria"] == 100 - combate.DANO_CANCION - combate.GASTO_POR_FLASH
+          and d["animo"] == combate.ANIMO_MAXIMO - combate.DANO_FLASH + combate.ANIMO_DE_FANS
+          and combate.turno_actual(d) == "Luna Rivera")
+d = combate.crear_duelo(100)
+comprobar("usar un objeto que no tienes no gasta el turno", combate.jugar_ronda(d, 2, [], "Gafas de sol") is False
+          and combate.turno_actual(d) == "Luna Rivera")
+comprobar("usar un objeto que no sirve en el duelo no gasta el turno",
+          combate.jugar_ronda(d, 2, ["Pase backstage"], "Pase backstage") is False)
+combate.jugar_ronda(d, 2, ["Gafas de sol"], "Gafas de sol")
+comprobar("con las gafas el flash no quita ánimo", d["animo"] == combate.ANIMO_MAXIMO)
+inv_duelo = ["Cable de micrófono"]
+bateria_antes = d["bateria"]
+combate.jugar_ronda(d, 2, inv_duelo, "Cable de micrófono")
+comprobar("el cable hace que Vic pierda su turno (no dispara) y se gasta del inventario",
+          d["bateria"] == bateria_antes and inv_duelo == [] and "tropezó" in " ".join(d["registro"]))
+d = combate.crear_duelo(100)
+while d["resultado"] is None:
+    combate.jugar_ronda(d, 1, [])
+comprobar("cantando siempre se le acaba la batería a Vic: gana Luna", d["resultado"] == "gano")
+d = combate.crear_duelo(100)
+while d["resultado"] is None:
+    combate.jugar_ronda(d, 3, [])
+comprobar("si solo posas, Vic termina ganando (el duelo siempre termina)", d["resultado"] == "perdio")
+
+print("== ranking.py (ordenamiento con inserción y mezcla) ==")
+partidas = [{"nombre": "A", "fama": 60, "segundos": 300, "gano": False},
+            {"nombre": "B", "fama": 145, "segundos": 500, "gano": True},
+            {"nombre": "C", "fama": 145, "segundos": 90, "gano": True},
+            {"nombre": "D", "fama": 10, "segundos": 40, "gano": False}]
+por_insercion, _ = ranking.ordenar_insercion(partidas)
+por_mezcla, _ = ranking.ordenar_mezcla(partidas)
+comprobar("inserción ordena por fama (mayor primero) y en empate gana el más rápido",
+          [p["nombre"] for p in por_insercion] == ["C", "B", "A", "D"])
+comprobar("mezcla (merge sort) da el mismo orden que inserción", por_insercion == por_mezcla)
+comprobar("ordenar no cambia la lista original", [p["nombre"] for p in partidas] == ["A", "B", "C", "D"])
+comprobar("ordenar una lista vacía o de uno no truena",
+          ranking.ordenar_insercion([])[0] == [] and len(ranking.ordenar_mezcla(partidas[:1])[0]) == 1)
+_, comp_ordenada = ranking.ordenar_insercion(por_insercion)
+comprobar(f"inserción con la lista ya ordenada hace pocas comparaciones ({comp_ordenada}, mejor caso O(n))",
+          comp_ordenada == len(por_insercion) - 1)
+ordenado, lugar, _ = ranking.agregar_partida(partidas, "E", 100, 200, True)
+comprobar("agregar una partida dice en qué lugar quedó", lugar == 3 and len(ordenado) == 5)
+carpeta = tempfile.mkdtemp()
+ruta = os.path.join(carpeta, "ranking.json")
+comprobar("si no hay archivo de ranking se empieza vacío sin error", ranking.cargar_ranking(ruta)[0] == [])
+comprobar("guardar y volver a cargar da lo mismo",
+          ranking.guardar_ranking(ordenado, ruta)[0] and ranking.cargar_ranking(ruta)[0] == ordenado)
+with open(ruta, "w", encoding="utf-8") as archivo:
+    archivo.write("{esto no es json")
+lista, aviso = ranking.cargar_ranking(ruta)
+comprobar("un archivo dañado no truena: lista vacía y aviso", lista == [] and "dañado" in aviso)
+with open(ruta, "w", encoding="utf-8") as archivo:
+    json.dump([{"nombre": "ok", "fama": 5, "segundos": 9, "gano": True}, {"nombre": "mal", "fama": "mucha"}], archivo)
+lista, aviso = ranking.cargar_ranking(ruta)
+comprobar("partidas con datos incompletos se ignoran", len(lista) == 1 and aviso != "")
+comprobar("guardar en una carpeta que no existe no truena: devuelve False",
+          ranking.guardar_ranking([], os.path.join(carpeta, "no", "existe.json"))[0] is False)
 
 print("== historial.py (pila para deshacer, del Checkpoint 2) ==")
 pila = []
@@ -257,6 +355,15 @@ with redirect_stdout(salida):        # el menu imprime mucho; aqui solo importa 
     termino = consola.ejecutar(entradas("abc", "-1", "99", "3", "1", "12", "0"))
 comprobar("el menú completo termina sin error con entradas inválidas y 0",
           termino is None and "no es un número" in salida.getvalue() and "fuera de rango" in salida.getvalue())
+ranking.ARCHIVO = os.path.join(carpeta, "ranking_consola.json")
+salida = io.StringIO()
+with redirect_stdout(salida):
+    consola.ejecutar(entradas("13", "1", "3", "13", "2", "gafas de sol", "15", "x", "-2", "1", "1", "1", "1",
+                              "14", "1", "-5", "120", "abc", "300", "0"))
+texto = salida.getvalue()
+comprobar("consola: buscar en el inventario muestra binaria y lineal", "Búsqueda binaria" in texto)
+comprobar("consola: el duelo en texto rechaza opciones inválidas y termina", "¡Ganaste el duelo!" in texto)
+comprobar("consola: el ranking valida fama y tiempo y guarda la partida", "quedó en el lugar 1" in texto)
 
 total = len(resultados)
 bien = sum(1 for r in resultados if r)

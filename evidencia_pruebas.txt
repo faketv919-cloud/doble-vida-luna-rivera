@@ -1,4 +1,4 @@
-== inventario.py (lista) ==
+== inventario.py (lista ordenada + búsqueda binaria) ==
   [OK] agregar un objeto normal
   [OK] un nombre vacío se rechaza
   [OK] algo que no es texto se rechaza
@@ -6,6 +6,40 @@
   [OK] buscar algo que no está devuelve None
   [OK] tiene_objeto encuentra lo que sí está
   [OK] quitar algo que no está devuelve False y no cambia nada
+  [OK] agregar mete cada objeto en su lugar alfabético (la lista siempre queda ordenada)
+  [OK] búsqueda binaria encuentra el primero, el de en medio y el último
+  [OK] búsqueda binaria no distingue mayúsculas
+  [OK] búsqueda binaria en lista vacía: None con 0 comparaciones
+  [OK] búsqueda binaria de algo que no está: None
+  [OK] búsqueda binaria con algo que no es texto no truena
+  [OK] con 100 objetos la binaria usa 7 comparaciones y la lineal 100 (log n contra n)
+  [OK] quitar con búsqueda binaria deja la lista ordenada
+== combate.py (cola de turnos del duelo) ==
+  [OK] el duelo empieza con la cola Luna -> Vic -> Fans
+  [OK] pasar turno: el del frente sale (popleft) y se forma al final (append)
+  [OK] texto como opción se rechaza con mensaje
+  [OK] 0, negativo y fuera de rango se rechazan
+  [OK] una opción válida se acepta
+  [OK] no se puede jugar un turno de Luna si no es su turno
+  [OK] una ronda: Luna canta, Vic dispara, los fans animan y vuelve a tocarle a Luna
+  [OK] usar un objeto que no tienes no gasta el turno
+  [OK] usar un objeto que no sirve en el duelo no gasta el turno
+  [OK] con las gafas el flash no quita ánimo
+  [OK] el cable hace que Vic pierda su turno (no dispara) y se gasta del inventario
+  [OK] cantando siempre se le acaba la batería a Vic: gana Luna
+  [OK] si solo posas, Vic termina ganando (el duelo siempre termina)
+== ranking.py (ordenamiento con inserción y mezcla) ==
+  [OK] inserción ordena por fama (mayor primero) y en empate gana el más rápido
+  [OK] mezcla (merge sort) da el mismo orden que inserción
+  [OK] ordenar no cambia la lista original
+  [OK] ordenar una lista vacía o de uno no truena
+  [OK] inserción con la lista ya ordenada hace pocas comparaciones (3, mejor caso O(n))
+  [OK] agregar una partida dice en qué lugar quedó
+  [OK] si no hay archivo de ranking se empieza vacío sin error
+  [OK] guardar y volver a cargar da lo mismo
+  [OK] un archivo dañado no truena: lista vacía y aviso
+  [OK] partidas con datos incompletos se ignoran
+  [OK] guardar en una carpeta que no existe no truena: devuelve False
 == historial.py (pila para deshacer, del Checkpoint 2) ==
   [OK] deshacer con la pila vacía devuelve None
   [OK] consultar el tope de una pila vacía devuelve None
@@ -102,5 +136,8 @@
   [OK] si se acaba la entrada (Ctrl+Z) no truena: devuelve None
   [OK] elegir de una lista con 0 regresa sin elegir
   [OK] el menú completo termina sin error con entradas inválidas y 0
+  [OK] consola: buscar en el inventario muestra binaria y lineal
+  [OK] consola: el duelo en texto rechaza opciones inválidas y termina
+  [OK] consola: el ranking valida fama y tiempo y guarda la partida
 
-94/94 pruebas OK
+129/129 pruebas OK

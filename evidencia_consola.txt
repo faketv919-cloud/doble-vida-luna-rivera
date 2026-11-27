@@ -14,15 +14,18 @@ Salida real de: python main.py consola  (las respuestas escritas aparecen despu�
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: hola
-  'hola' no es un número. Escribe un número del 0 al 12.
+  'hola' no es un número. Escribe un número del 0 al 15.
 Opción: -1
-  -1 está fuera de rango. Elige del 0 al 12.
-Opción: 15
-  15 está fuera de rango. Elige del 0 al 12.
+  -1 está fuera de rango. Elige del 0 al 15.
+Opción: 99
+  99 está fuera de rango. Elige del 0 al 15.
 Opción: 
-  No escribiste nada. Escribe un número del 0 al 12.
+  No escribiste nada. Escribe un número del 0 al 15.
 Opción: 1
 
 --- Ver el mapa (lista de adyacencia) ---
@@ -53,6 +56,9 @@ Mapa: 13 salas y 15 puertas (lista de adyacencia)
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 4
 
@@ -75,6 +81,9 @@ El mapa queda en 3 zona(s):
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 2
 
@@ -123,6 +132,9 @@ No hay ruta de Casa de Mia a Escenario: hay una puerta cerrada en medio (Puerta 
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 7
 
@@ -152,6 +164,9 @@ OK: Misión cumplida. Nueva: Conseguir el pase del Estadio, Encontrar las Gafas 
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 7
 
@@ -182,6 +197,9 @@ Efecto en el mundo: estado[('puerta', 'Puerta de Servicio')] = 'abierta'. BFS y 
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 7
 
@@ -211,6 +229,9 @@ No se pudo: 'Conseguir el pase del Estadio' ya estaba completada.
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 2
 
@@ -259,6 +280,9 @@ Ruta más corta (5 puertas): Casa de Mia -> Plaza Estelar -> Entrada del Estadio
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 4
 
@@ -279,6 +303,9 @@ El mapa queda en 1 zona(s):
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 6
 
@@ -313,6 +340,9 @@ Etapas (recorrido POR NIVELES):
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 8
 
@@ -334,6 +364,9 @@ Fama por rama (recorrido POSTORDEN: primero los hijos y al final el nodo):
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 9
 
@@ -354,6 +387,9 @@ estado.get(('puerta', 'Escenario')) = 'cerrada'
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 9
 
@@ -375,6 +411,9 @@ La clave ('objeto', 'Luna') no existe. estado.get() devuelve None en vez de dar 
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 10
 
@@ -404,6 +443,9 @@ Opción: 10
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 11
 
@@ -424,6 +466,9 @@ Se eliminó ('objeto', 'Camerino de Luna'). (Se puede deshacer con la opción 12
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 11
 
@@ -444,6 +489,9 @@ La clave ('objeto', 'Camerino de Luna') no existe: no se eliminó nada.
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 5
 
@@ -465,6 +513,9 @@ Elige (1 a 2, 0 para volver): 0
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 5
 
@@ -487,6 +538,9 @@ estado[('puerta', 'Escenario')] = 'abierta'. (Se guardó en la pila: la opción 
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 12
 
@@ -513,6 +567,9 @@ Opción: 12
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 9
 
@@ -533,6 +590,356 @@ estado.get(('puerta', 'Escenario')) = 'cerrada'
 10. Resumen y filtro del estado
 11. Eliminar una clave del estado
 12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 13
+
+--- Inventario: guardar y buscar (binaria vs lineal) ---
+Inventario (lista ordenada A-Z): vacío  0/6
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 1
+¿Qué objeto guardas?
+   1. Cable de micrófono
+   2. Estuche de maquillaje
+   3. Gafas de sol
+   4. Micrófono de Luna
+   5. Pase backstage
+   6. Peluca Dorada
+Elige (1 a 6, 0 para volver): 3
+Guardaste: Gafas de sol. Ahora: ['Gafas de sol']
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 13
+
+--- Inventario: guardar y buscar (binaria vs lineal) ---
+Inventario (lista ordenada A-Z): ['Gafas de sol']  1/6
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 1
+¿Qué objeto guardas?
+   1. Cable de micrófono
+   2. Estuche de maquillaje
+   3. Gafas de sol
+   4. Micrófono de Luna
+   5. Pase backstage
+   6. Peluca Dorada
+Elige (1 a 6, 0 para volver): 2
+Guardaste: Estuche de maquillaje. Ahora: ['Estuche de maquillaje', 'Gafas de sol']
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 13
+
+--- Inventario: guardar y buscar (binaria vs lineal) ---
+Inventario (lista ordenada A-Z): ['Estuche de maquillaje', 'Gafas de sol']  2/6
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 1
+¿Qué objeto guardas?
+   1. Cable de micrófono
+   2. Estuche de maquillaje
+   3. Gafas de sol
+   4. Micrófono de Luna
+   5. Pase backstage
+   6. Peluca Dorada
+Elige (1 a 6, 0 para volver): 4
+Guardaste: Micrófono de Luna. Ahora: ['Estuche de maquillaje', 'Gafas de sol', 'Micrófono de Luna']
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 13
+
+--- Inventario: guardar y buscar (binaria vs lineal) ---
+Inventario (lista ordenada A-Z): ['Estuche de maquillaje', 'Gafas de sol', 'Micrófono de Luna']  3/6
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 5
+  5 está fuera de rango. Elige del 0 al 2.
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 13
+  13 está fuera de rango. Elige del 0 al 2.
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 2
+¿Qué objeto buscas? (nombre completo): gafas de sol
+'gafas de sol' está en la posición 1.
+  Búsqueda binaria: 1 comparaciones (parte la lista a la mitad, O(log n))
+  Búsqueda lineal:  2 comparaciones (revisa uno por uno, O(n))
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 13
+
+--- Inventario: guardar y buscar (binaria vs lineal) ---
+Inventario (lista ordenada A-Z): ['Estuche de maquillaje', 'Gafas de sol', 'Micrófono de Luna']  3/6
+1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: 2
+¿Qué objeto buscas? (nombre completo): Corona
+'Corona' no está.
+  Búsqueda binaria: 2 comparaciones (parte la lista a la mitad, O(log n))
+  Búsqueda lineal:  3 comparaciones (revisa uno por uno, O(n))
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 15
+
+--- Duelo contra Vic por turnos (cola) ---
+¡Vic Flash te alcanzó! Se juega por turnos con una COLA: ['Luna Rivera', 'Vic Flash', 'Fans']
+
+Ánimo de Luna 30/30 · batería de Vic 100 · cola: ['Luna Rivera', 'Vic Flash', 'Fans']
+  1. Cantar
+  2. Usar un objeto
+  3. Posar para despistar
+  4. Huir
+¿Qué haces? (1 a 4): x
+  'x' no es un número. Escribe un número del 1 al 4.
+¿Qué haces? (1 a 4): 0
+  0 está fuera de rango. Elige del 1 al 4.
+¿Qué haces? (1 a 4): 2
+¿Qué objeto usas?
+   1. Estuche de maquillaje
+   2. Gafas de sol
+   3. Micrófono de Luna
+Elige (1 a 3, 0 para volver): 9
+  9 está fuera de rango. Elige del 0 al 3.
+Elige (1 a 3, 0 para volver): 2
+  > Te pones las gafas: el próximo flash no te deslumbra.
+  > ¡FLASH! Pero las gafas de sol te protegen: no pierdes ánimo.
+  > Los fans gritan "¡Luna!": +4 de ánimo.
+
+Ánimo de Luna 30/30 · batería de Vic 95 · cola: ['Luna Rivera', 'Vic Flash', 'Fans']
+  1. Cantar
+  2. Usar un objeto
+  3. Posar para despistar
+  4. Huir
+¿Qué haces? (1 a 4): 1
+  > Luna canta con su micrófono: Vic pierde 40 de batería.
+  > ¡FLASH! Vic dispara: Luna pierde 12 de ánimo.
+  > Los fans gritan "¡Luna!": +4 de ánimo.
+
+Ánimo de Luna 22/30 · batería de Vic 50 · cola: ['Luna Rivera', 'Vic Flash', 'Fans']
+  1. Cantar
+  2. Usar un objeto
+  3. Posar para despistar
+  4. Huir
+¿Qué haces? (1 a 4): 1
+  > Luna canta con su micrófono: Vic pierde 40 de batería.
+  > ¡A Vic se le acabó la batería! Se va a cargar la cámara.
+¡Ganaste el duelo!
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 14
+
+--- Ranking: ver y agregar (inserción vs mezcla) ---
+Todavía no hay partidas guardadas. Juega una partida o agrega una de prueba.
+¿Agregar una partida de prueba? (1 = sí, 0 = no): 1
+Fama (0 a 999): -5
+  -5 está fuera de rango. Elige del 0 al 999.
+Fama (0 a 999): 120
+Tiempo en segundos (1 a 36000): abc
+  'abc' no es un número. Escribe un número del 1 al 36000.
+Tiempo en segundos (1 a 36000): 300
+'Prueba 1' quedó en el lugar 1 de 1 (0 comparaciones). Ranking guardado.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 14
+
+--- Ranking: ver y agregar (inserción vs mezcla) ---
+  1. Prueba 1     fama 120  tiempo 5:00  perdió
+Inserción: 0 comparaciones · Mezcla (merge sort): 0 comparaciones · mismo orden: True
+¿Agregar una partida de prueba? (1 = sí, 0 = no): 1
+Fama (0 a 999): 145
+Tiempo en segundos (1 a 36000): 90
+'Prueba 2' quedó en el lugar 1 de 2 (1 comparaciones). Ranking guardado.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 14
+
+--- Ranking: ver y agregar (inserción vs mezcla) ---
+  1. Prueba 2     fama 145  tiempo 1:30  perdió
+  2. Prueba 1     fama 120  tiempo 5:00  perdió
+Inserción: 1 comparaciones · Mezcla (merge sort): 1 comparaciones · mismo orden: True
+¿Agregar una partida de prueba? (1 = sí, 0 = no): 1
+Fama (0 a 999): 60
+Tiempo en segundos (1 a 36000): 400
+'Prueba 3' quedó en el lugar 3 de 3 (2 comparaciones). Ranking guardado.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 14
+
+--- Ranking: ver y agregar (inserción vs mezcla) ---
+  1. Prueba 2     fama 145  tiempo 1:30  perdió
+  2. Prueba 1     fama 120  tiempo 5:00  perdió
+  3. Prueba 3     fama  60  tiempo 6:40  perdió
+Inserción: 2 comparaciones · Mezcla (merge sort): 2 comparaciones · mismo orden: True
+¿Agregar una partida de prueba? (1 = sí, 0 = no): 1
+Fama (0 a 999): 145
+Tiempo en segundos (1 a 36000): 600
+'Prueba 4' quedó en el lugar 2 de 4 (5 comparaciones). Ranking guardado.
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
+ 0. Salir
+Opción: 14
+
+--- Ranking: ver y agregar (inserción vs mezcla) ---
+  1. Prueba 2     fama 145  tiempo 1:30  perdió
+  2. Prueba 4     fama 145  tiempo 10:00  perdió
+  3. Prueba 1     fama 120  tiempo 5:00  perdió
+  4. Prueba 3     fama  60  tiempo 6:40  perdió
+Inserción: 3 comparaciones · Mezcla (merge sort): 4 comparaciones · mismo orden: True
+¿Agregar una partida de prueba? (1 = sí, 0 = no): 0
+
+ 1. Ver el mapa (lista de adyacencia)
+ 2. Ruta más corta entre dos salas (BFS)
+ 3. Salas alcanzables desde una sala (DFS)
+ 4. Zonas aisladas con las puertas cerradas (DFS)
+ 5. Abrir o cerrar una puerta con candado (diccionario + pila)
+ 6. Ver las misiones (preorden con sangría y por niveles)
+ 7. Completar una misión (árbol)
+ 8. Fama por rama (postorden)
+ 9. Consultar una clave del estado (.get)
+10. Resumen y filtro del estado
+11. Eliminar una clave del estado
+12. Deshacer cambios (pila)
+13. Inventario: guardar y buscar (binaria vs lineal)
+14. Ranking: ver y agregar (inserción vs mezcla)
+15. Duelo contra Vic por turnos (cola)
  0. Salir
 Opción: 0
 ¡Hasta luego!

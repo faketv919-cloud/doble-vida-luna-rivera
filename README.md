@@ -1,4 +1,4 @@
-# Doble Vida: Luna Rivera · Checkpoint 3
+# Doble Vida: Luna Rivera · Entrega final
 
 **Estructura de Datos y Algoritmos Computacionales** · Equipo 6: Zuriel Fernanda Larios Maza (trabajo individual)
 
@@ -9,7 +9,7 @@ Mia Duarte es una estudiante que en secreto es la estrella pop Luna Rivera. Tien
 ```bash
 python main.py            # el juego (abre una ventana)
 python main.py consola    # menú de texto para probar cada estructura y sus casos límite
-python pruebas.py         # 94 pruebas automáticas
+python pruebas.py         # 129 pruebas automáticas
 ```
 
 No hay que instalar nada: tkinter viene con Python. Si una computadora no tiene tkinter, `main.py` lo avisa y abre el menú de consola en vez de cerrarse con error.
@@ -25,17 +25,20 @@ No hay que instalar nada: tkinter viene con Python. Si una computadora no tiene 
 | F | pedirle ayuda a Estrellita |
 | Tab | cambiar la misión que sigue la estrella guía |
 | M / Q / H / V | mapa (grafo), misiones (árbol), estado del mundo (diccionario), árbol de Vic |
+| 1 a 4 (en un duelo) | cantar, usar un objeto, posar, huir |
 | Esc | ayuda · F11 pantalla completa |
 
-## Funcionalidades del juego hasta ahora
+## Funcionalidades del juego
 
 - 13 salas para caminar, con puertas, muebles y personajes (Sofi, Don Beto, Rayo, guardias, fans).
 - 9 misiones que se desbloquean en orden; la estrella dorada marca por qué puerta salir.
 - Estrellita (tecla F) explica la misión paso por paso y avisa cuando Vic está cerca.
 - Vic Flash se mueve solo por el mapa, decide qué hacer con un árbol de decisión y persigue a Mia con BFS.
 - Puertas con candado: la Puerta de Servicio (necesita el Pase) y el Escenario (ser Luna, tener el micrófono y 3 autógrafos).
-- Inventario de 6 objetos, cofre en la playa, transformación Mia ↔ Luna, fila de fans para firmar autógrafos.
-- Corazones de "secreto": si Vic fotografía a Luna o la ve transformarse, se pierde uno. Con 0 se pierde la partida.
+- **Duelo de flashes contra Vic** (combate por turnos con una cola): cantar, usar un objeto del inventario, posar o huir a una sala vecina del grafo.
+- **Ranking de fama** guardado en `ranking.json`, ordenado con inserción; se ve al ganar o perder.
+- Inventario ordenado de la A a la Z con búsqueda binaria, cofre en la playa, transformación Mia ↔ Luna, fila de fans para firmar autógrafos.
+- Corazones de "secreto": si Vic le gana un duelo a Luna o la ve transformarse, se pierde uno. Con 0 se pierde la partida.
 - Fama: cada misión da fama y algunos eventos también.
 - Deshacer (Z y X), eventos al cruzar puertas, mini mapa, pantallas de inicio, victoria y derrota.
 - Paneles para ver las estructuras mientras se juega: mapa con BFS/DFS, árbol de misiones con sus recorridos, diccionario del mundo y árbol de Vic.
@@ -117,7 +120,18 @@ El árbol de decisión de Vic (`vic.py`) es otro árbol: 6 preguntas y 7 decisio
 | Cola de eventos (`eventos.py`) | Cada vez que cruzas una puerta se procesa el siguiente evento (`popleft`). Algunos cambian el diccionario: fama, batería de Vic, un chisme que le da pista a Vic. | O(1) |
 | Colas de diálogos y de fans | Los diálogos salen en orden y Luna atiende siempre al primer fan de la fila. | O(1) |
 | Recursión (`mazmorra.py`) | Genera el backstage (7 salas en 3 niveles) y esconde los objetos en el último nivel. Esas salas se agregan al grafo y 2 aristas extra al Escenario le dan ciclos. | O(n) |
-| Lista (`inventario.py`) | Inventario de 6 objetos. | buscar O(n) |
+
+### Lo nuevo de la entrega final
+
+| Estructura / algoritmo | En el juego | Complejidad |
+|---|---|---|
+| Cola de turnos (`combate.py`) | En el duelo la cola es `Luna → Vic → Fans`. El del frente actúa (`popleft`) y se forma al final (`append`). Se dibuja en pantalla. | O(1) por turno |
+| Lista ordenada (`inventario.py`) | `agregar_objeto` mete cada objeto en su lugar alfabético, así la lista siempre está ordenada. | insertar O(n) |
+| Búsqueda binaria (`inventario.py`) | Revisar si traes el Pase (Puerta de Servicio), el Micrófono (cantar más fuerte) o un objeto en el duelo. Parte la lista a la mitad cada vez. | O(log n) |
+| Búsqueda lineal (`inventario.py`) | Solo para comparar en el menú de consola (opción 13). | O(n) |
+| Ordenamiento por inserción (`ranking.py`) | Ordena el ranking: más fama primero y, si empatan, el más rápido. Sirve porque el ranking ya viene casi ordenado y solo se agrega una partida. | O(n²) peor, O(n) casi ordenado |
+| Merge sort (`ranking.py`) | Recursivo. Se usa en la consola para comprobar que da el mismo orden y comparar cuántas comparaciones hace. | O(n log n) |
+| Archivo JSON (`ranking.py`) | Si no existe, está dañado o tiene partidas incompletas, el juego avisa y sigue. | O(n) |
 
 ## Cómo trabajan juntas
 
@@ -130,6 +144,11 @@ El árbol de decisión de Vic (`vic.py`) es otro árbol: 6 preguntas y 7 decisio
 5. **Árbol de decisión → diccionario:** si Vic le toma una foto a Luna, `("mia", "secreto")` baja.
 6. **Cola → diccionario → Vic:** el evento del chisme pone `("vic", "chisme") = True` y Vic empieza a rastrear con BFS.
 7. **Vic → grafo:** la sala de Vic se pasa a `ruta_alternativa` para buscar un camino que lo evite.
+8. **Árbol de decisión → cola de turnos:** cuando el árbol de Vic decide "Tomarle fotos", empieza el duelo.
+9. **Cola de turnos → lista ordenada:** usar un objeto o cantar con el micrófono lo busca con búsqueda binaria; el estuche y el cable se gastan.
+10. **Cola de turnos → grafo + pila:** huir lleva a Mia a una sala vecina abierta (lista de adyacencia) y ese movimiento entra a la pila, así que se puede deshacer.
+11. **Duelo → diccionario → árbol:** ganar sube `("mia", "fama")` y deja a Vic con poca batería, así que su árbol decide "ir a cargar"; perder baja `("mia", "secreto")`.
+12. **Árbol (postorden) → ordenamiento:** al terminar, la fama total se guarda en el ranking y se ordena con inserción.
 
 ### Qué pasa con el estado del mundo al deshacer
 
@@ -158,15 +177,18 @@ Casos manejados:
 - misiones bloqueadas o repetidas;
 - deshacer con la pila vacía;
 - inventario lleno;
-- eliminar una clave que no existe.
+- eliminar una clave que no existe;
+- en el duelo: letras, 0, `-` o números fuera de rango muestran un mensaje y no gastan el turno; usar un objeto que no tienes o que no sirve tampoco;
+- huir cuando no hay ninguna sala vecina abierta;
+- `ranking.json` que no existe, dañado o con partidas incompletas, y una carpeta donde no se puede guardar.
 
 Todo está probado en `pruebas.py`.
 
 ## Evidencia
 
-- `evidencia_pruebas.txt`: salida de `python pruebas.py` (94/94).
-- `evidencia_consola.txt`: sesión del menú de consola con entradas inválidas (`hola`, `-1`, `15`, vacío), una ruta imposible, una misión bloqueada y otra repetida, una clave inexistente y deshacer.
-- Mientras se juega, la terminal muestra cada operación: `[PILA] push ...`, `[COLA] popleft evento ...`, `[BFS] ...`, `[DFS] ...`, `[DICCIONARIO] actualizar ...`, `[ARBOL] ...`.
+- `evidencia_pruebas.txt`: salida de `python pruebas.py` (129/129).
+- `evidencia_consola.txt`: sesión del menú de consola con entradas inválidas (`hola`, `-1`, `15`, vacío), una ruta imposible, una misión bloqueada y otra repetida, una clave inexistente, deshacer, búsqueda binaria contra lineal, un duelo completo por texto y el ranking.
+- Mientras se juega, la terminal muestra cada operación: `[PILA] push ...`, `[COLA] popleft evento ...`, `[BFS] ...`, `[DFS] ...`, `[DICCIONARIO] actualizar ...`, `[ARBOL] ...`, `[COLA] turnos ...`, `[BUSQUEDA] binaria ...`, `[ORDENAMIENTO] insercion ...`.
 
 ### Capturas de una partida completa
 
@@ -174,7 +196,9 @@ Todo está probado en `pruebas.py`.
 |---|---|
 | ![Inicio](01_inicio.png) | ![Árbol de misiones](02_misiones.png) |
 | ![Vic sigue a Mia](03_vic.png) | ![Diccionario del mundo](04_diccionario.png) |
-| ![Vic toma una foto](05_foto_vic.png) | ![Victoria](06_victoria.png) |
+| ![Vic encuentra a Luna](05_foto_vic.png) | ![Victoria](06_victoria.png) |
+| ![Duelo: entrada inválida](07_duelo.png) | ![Duelo: cola de turnos](08_turnos.png) |
+| ![Ranking al ganar](09_ranking.png) | ![Ranking al perder](10_derrota.png) |
 
 ## Archivos
 
@@ -192,12 +216,14 @@ Todo está en la carpeta principal del repositorio:
 | `historial.py` | pila de acciones (deshacer) |
 | `eventos.py` | colas: eventos, diálogos y fans |
 | `mazmorra.py` | backstage generado con recursión |
-| `inventario.py` | lista del inventario |
+| `inventario.py` | inventario ordenado, búsqueda binaria y lineal |
+| `combate.py` | duelo contra Vic con una cola de turnos |
+| `ranking.py` | ranking con inserción y merge sort, guardado en JSON |
 | `consejos.py` | pistas de Estrellita |
 | `graficos.py`, `escenas.py`, `pantallas.py`, `lienzo.py` | dibujo |
-| `pruebas.py` | 94 pruebas automáticas |
+| `pruebas.py` | 129 pruebas automáticas |
 | `mapa_grafo`, `arbol_misiones`, `arbol_vic`, `integracion` (`.dot` y `.png`) | diagramas del grafo, los árboles y la integración |
-| `evidencia_pruebas.txt`, `evidencia_consola.txt`, `01_inicio.png` a `06_victoria.png` | evidencia de ejecución |
+| `evidencia_pruebas.txt`, `evidencia_consola.txt`, `01_inicio.png` a `10_derrota.png` | evidencia de ejecución |
 
 ## Aportes
 

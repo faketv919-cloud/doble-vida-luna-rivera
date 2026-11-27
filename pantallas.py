@@ -14,6 +14,8 @@ import graficos as g
 from consejos import plural
 from estados import filtrar_estado, resumen_estado, salas_bloqueadas, texto_clave
 from historial import ultimas_acciones
+import combate
+import ranking
 from inventario import CAPACIDAD_MAXIMA
 from misiones import (altura, contar_completadas, contar_misiones, fama_de_rama, fama_posible, misiones_disponibles,
                       recorrido_por_niveles)
@@ -244,7 +246,7 @@ def dibujar_hud(c, juego):
     # barra de abajo
     c.create_rectangle(0, BARRA_Y, ANCHO, ALTO, fill=MORADO_OSCURO, outline="", tags=D)
     c.create_rectangle(0, BARRA_Y, ANCHO, BARRA_Y + 3, fill=ROSA, outline="", tags=D)
-    c.create_text(16, BARRA_Y + 14, text=f"INVENTARIO (lista) {len(juego.inventario)}/{CAPACIDAD_MAXIMA}", anchor="w",
+    c.create_text(16, BARRA_Y + 14, text=f"INVENTARIO A-Z {len(juego.inventario)}/{CAPACIDAD_MAXIMA}", anchor="w",
                   font=(F, -11, "bold"), fill="#e9ddfb", tags=D)
     c.create_text(310, BARRA_Y + 14, text=f"★ FAMA {fama_total(juego)}", anchor="e", font=(F, -11, "bold"),
                   fill=DORADO, tags=D)
@@ -560,7 +562,7 @@ def panel_estado(c, juego):
     rect_redondo(c, 64, HUD + 122, ANCHO - 64, HUD + 146, 10, D, fill="#3d2266", outline=DORADO, width=1.5)
     c.create_text(80, HUD + 134, text=f"Último cambio:  estado[{clave!r}]  =  {valor!r}", anchor="w",
                   font=("Consolas", -12, "bold"), fill=DORADO, tags=D)
-    columnas = [["puerta", "cofre", "objeto"], ["mia", "vic", "fans", "sofi"], ["visitada"]]
+    columnas = [["puerta", "cofre", "objeto"], ["mia", "vic", "fans", "sofi"], ["visitada", "duelos"]]
     for numero, tipos in enumerate(columnas):
         x = 70 + numero * 300
         y = HUD + 166
@@ -633,7 +635,7 @@ def panel_ayuda(c, juego):
     controles = [("Flechas / WASD", "caminar"), ("E", "hablar, abrir, recoger, firmar"), ("T", "transformarse (en el Camerino)"),
                  ("Z / X", "deshacer 1 acción / deshacer 3"), ("Tab", "cambiar la misión de la estrella"),
                  ("M", "mapa (grafo, BFS, DFS)"), ("Q", "árbol de misiones"), ("H", "estado del mundo (diccionario)"),
-                 ("V", "árbol de decisión de Vic"), ("Espacio", "pasar diálogo"), ("F", "pedir ayuda a Estrellita"), ("F11", "pantalla completa")]
+                 ("V", "árbol de decisión de Vic"), ("Espacio", "pasar diálogo"), ("F", "pedir ayuda a Estrellita"), ("1 a 4", "opciones del duelo contra Vic")]
     for i, (tecla, texto) in enumerate(controles):
         y = HUD + 104 + i * 34
         rect_redondo(c, 70, y - 13, 200, y + 13, 10, D, fill=ROSA, outline="")
@@ -765,6 +767,7 @@ def animar_victoria(c, t, juego):
     rect_redondo(c, 230, 112, 770, 146, 16, D, fill=MORADO_OSCURO, outline=ROSA, width=2)
     c.create_text(500, 129, text=texto, font=(F, -15, "bold"), fill="#ffffff", tags=D)
     c.create_text(500, 166, text="R para jugar otra vez · Esc para volver al inicio", font=(F, -13), fill="#ffd9ec", tags=D)
+    dibujar_ranking(c, juego.ranking_info, 136, 196, 420)
 
 
 def fondo_derrota(c):
@@ -793,3 +796,123 @@ def animar_derrota(c, t, juego):
     c.tag_raise("frente")
     rect_redondo(c, 330, 620, 670, 656, 16, D, fill=ROSA, outline="#ffffff", width=2)
     c.create_text(500, 638, text="R para intentarlo de nuevo · Esc inicio", font=(F, -15, "bold"), fill="#ffffff", tags=D)
+    dibujar_ranking(c, juego.ranking_info, 762, 100, 992)
+
+
+def dibujar_ranking(c, info, x1, y1, x2):
+    """Tabla con las mejores partidas (ranking ordenado con insercion)."""
+    if not info:
+        return
+    filas = info["lista"]
+    alto = 78 + len(filas) * 26 + (24 if info["posicion"] > len(filas) else 0) + (22 if info["mensaje"] else 0)
+    rect_redondo(c, x1, y1, x2, y1 + alto, 14, D, fill=MORADO_OSCURO, outline=DORADO, width=2)
+    c.create_text((x1 + x2) / 2, y1 + 20, text="RANKING DE FAMA", font=(F, -16, "bold"), fill=DORADO, tags=D)
+    c.create_text((x1 + x2) / 2, y1 + 42, text=(f"ordenado con inserción · {info['comparaciones']} comparaciones" if x2 - x1 > 300
+                        else f"inserción: {info['comparaciones']} comparaciones"),
+                  font=(F, -11), fill="#e9ddfb", tags=D)
+    y = y1 + 66
+    for lugar, partida in enumerate(filas, start=1):
+        propia = partida["nombre"] == info["nombre"]
+        if propia:
+            rect_redondo(c, x1 + 8, y - 11, x2 - 8, y + 11, 8, D, fill=ROSA, outline="")
+        corona = "★" if partida.get("gano") else "·"
+        c.create_text(x1 + 16, y, text=f"{lugar}. {partida['nombre']}", anchor="w", font=(F, -13, "bold"),
+                      fill="#ffffff", tags=D)
+        c.create_text(x2 - 16, y, text=f"{corona} {partida['fama']}  ·  {ranking.tiempo_texto(partida['segundos'])}",
+                      anchor="e", font=(F, -13, "bold"), fill="#ffffff" if propia else DORADO, tags=D)
+        y += 26
+    if info["posicion"] > len(filas):
+        c.create_text((x1 + x2) / 2, y, text=f"Tu partida quedó en el lugar {info['posicion']} de {info['total']}",
+                      font=(F, -12, "bold"), fill=ROSA, tags=D)
+        y += 24
+    if info["mensaje"]:
+        c.create_text((x1 + x2) / 2, y, text=info["mensaje"], width=x2 - x1 - 20, font=(F, -10), fill="#bfa2db", tags=D)
+
+
+# ================================================================== duelo
+
+def barra(c, x, y, ancho, valor, maximo, color, texto):
+    rect_redondo(c, x, y, x + ancho, y + 18, 9, D, fill="#2c1650", outline="#7b5aa6", width=1.5)
+    lleno = ancho * max(0, min(valor, maximo)) / maximo
+    if lleno > 4:
+        rect_redondo(c, x + 2, y + 2, x + 2 + max(14, lleno - 4), y + 16, 7, D, fill=color, outline="")
+    c.create_text(x + ancho / 2, y + 9, text=texto, font=(F, -11, "bold"), fill="#ffffff", tags=D)
+
+
+def dibujar_duelo(c, juego):
+    """Panel del duelo: personajes, cola de turnos, menu y lo que va pasando."""
+    duelo = juego.duelo
+    t = juego.tiempo
+    x1, y1, x2, y2 = 90, HUD + 16, 910, BARRA_Y - 12
+    rect_redondo(c, x1, y1, x2, y2, 22, D, fill="#1f0d3d", outline=ROSA, width=3)
+    c.create_text(500, y1 + 30, text="¡DUELO DE FLASHES!", font=(g.FUENTE_TITULO, -28), fill=DORADO, tags=D)
+
+    # cola de turnos
+    c.create_text(500, y1 + 62, text="COLA DE TURNOS: el del frente actúa (popleft) y se forma al final (append)",
+                  font=(F, -12, "bold"), fill="#e9ddfb", tags=D)
+    turnos = list(duelo["turnos"])
+    for i, nombre in enumerate(turnos):
+        cx = 330 + i * 170
+        frente = i == 0
+        rect_redondo(c, cx - 70, y1 + 78, cx + 70, y1 + 112, 16, D, fill=DORADO if frente else "#3d2266",
+                     outline="#ffffff" if frente else "#7b5aa6", width=2)
+        c.create_text(cx, y1 + 95, text=("▶ " if frente else "") + nombre, font=(F, -13, "bold"),
+                      fill=TINTA if frente else "#e9ddfb", tags=D)
+        if i < len(turnos) - 1:
+            c.create_text(cx + 85, y1 + 95, text="→", font=(F, -18, "bold"), fill="#bfa2db", tags=D)
+
+    # personajes y barras
+    g.sombra_actual = "#140828"
+    salto = abs(math.sin(t * 0.15)) * 4
+    g.personaje(c, 230, y1 + 300 - salto, g.PERSONAJES["luna"], D, escala=1.7, direccion="derecha",
+                extra={"brillo_fase": t})
+    g.personaje(c, 770, y1 + 300, g.PERSONAJES["vic"], D, escala=1.7, direccion="izquierda",
+                extra={"camara_arriba": True})
+    barra(c, 140, y1 + 318, 180, duelo["animo"], combate.ANIMO_MAXIMO, ROSA,
+          f"Ánimo de Luna {duelo['animo']}/{combate.ANIMO_MAXIMO}")
+    barra(c, 680, y1 + 318, 180, duelo["bateria"], 100, "#51cf66" if duelo["bateria"] >= 20 else "#ff6b6b",
+          f"Batería de Vic {duelo['bateria']}")
+    c.create_text(770, y1 + 348, text="(con menos de 20 se va)", font=(F, -10), fill="#bfa2db", tags=D)
+    efectos = []
+    if duelo["gafas"]:
+        efectos.append("gafas puestas")
+    if duelo["posando"]:
+        efectos.append("posando")
+    if duelo["vic_tropieza"]:
+        efectos.append("Vic se va a tropezar")
+    if efectos:
+        c.create_text(230, y1 + 348, text=" · ".join(efectos), font=(F, -11, "bold"), fill="#7fd0ff", tags=D)
+
+    # menu
+    mx = 380
+    if duelo["eligiendo_objeto"]:
+        c.create_text(mx, y1 + 140, text="¿QUÉ OBJETO USAS? (inventario A-Z)", anchor="w", font=(F, -13, "bold"),
+                      fill=DORADO, tags=D)
+        for i, objeto in enumerate(juego.inventario):
+            efecto = "sirve" if objeto in combate.EFECTOS else "no sirve aquí"
+            c.create_text(mx, y1 + 166 + i * 22, text=f"{i + 1}. {objeto}  ({efecto})", anchor="w", font=(F, -12),
+                          fill="#ffffff" if objeto in combate.EFECTOS else "#9b86b8", tags=D)
+        c.create_text(mx, y1 + 166 + len(juego.inventario) * 22, text="0. Volver", anchor="w", font=(F, -12),
+                      fill="#bfa2db", tags=D)
+    elif duelo["resultado"] is not None or combate.turno_actual(duelo) != "Luna Rivera":
+        quien = combate.turno_actual(duelo)
+        texto = "Se terminó el duelo..." if duelo["resultado"] else f"Turno de {quien}..."
+        c.create_text(500, y1 + 230, text=texto, font=(F, -20, "bold"), fill="#bfa2db", tags=D)
+    else:
+        c.create_text(mx, y1 + 140, text="TU TURNO: elige con el teclado", anchor="w", font=(F, -13, "bold"),
+                      fill=DORADO, tags=D)
+        ayudas = {1: "-25 de batería (-40 con micrófono)", 2: "gafas, estuche, cable...", 3: "el próximo flash baja la mitad",
+                  4: "escapas a una sala vecina"}
+        for i in range(1, 5):
+            y = y1 + 170 + (i - 1) * 32
+            rect_redondo(c, mx, y - 13, mx + 26, y + 13, 7, D, fill=ROSA, outline="")
+            c.create_text(mx + 13, y, text=str(i), font=(F, -14, "bold"), fill="#ffffff", tags=D)
+            c.create_text(mx + 36, y - 5, text=combate.OPCIONES[i], anchor="w", font=(F, -13, "bold"), fill="#ffffff", tags=D)
+            c.create_text(mx + 36, y + 9, text=ayudas[i], anchor="w", font=(F, -10), fill="#bfa2db", tags=D)
+
+    # lo que va pasando (otra cola: los ultimos 5 mensajes)
+    rect_redondo(c, 120, y1 + 372, 880, y2 - 14, 12, D, fill="#2c1650", outline="#7b5aa6", width=1.5)
+    for i, texto in enumerate(duelo["registro"]):
+        ultimo = i == len(duelo["registro"]) - 1
+        c.create_text(138, y1 + 390 + i * 19, text=("➤ " if ultimo else "   ") + texto, anchor="w",
+                      font=(F, -12, "bold" if ultimo else "normal"), fill=DORADO if ultimo else "#e9ddfb", tags=D)

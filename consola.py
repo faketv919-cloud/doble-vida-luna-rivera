@@ -5,14 +5,18 @@ Se abre con:  python main.py consola
 (o solo, si el Python de la computadora no tiene tkinter).
 
 Usa los mismos modulos que el juego: el Grafo del mapa, el arbol de misiones,
-el diccionario del estado y la pila del historial. Cada vez que se pide un
+el diccionario del estado, la pila del historial, el inventario ordenado
+(busqueda binaria), el ranking (ordenamiento) y el duelo (cola de turnos). Cada vez que se pide un
 numero se valida: texto, vacio, numeros negativos o fuera de rango muestran un
 mensaje claro y se vuelve a preguntar. Ninguna opcion cierra el programa con error.
 """
 
+import combate
+import ranking
 from estados import (crear_estado_mundo, eliminar_clave, filtrar_estado, resumen_estado, salas_bloqueadas,
                      texto_clave)
 from historial import deshacer_multiples, registrar_accion
+from inventario import CAPACIDAD_MAXIMA, agregar_objeto, busqueda_binaria, busqueda_lineal
 from misiones import (bitacora, completar_mision, crear_arbol_misiones, fama_de_rama, fama_posible,
                       recorrido_por_niveles, recorrido_preorden)
 from mundo import SALAS_CON_CANDADO, crear_mundo
@@ -221,6 +225,86 @@ def deshacer(datos, entrada):
         print(f"  Deshecho: {accion['descripcion']}")
 
 
+def inventario_y_busqueda(datos, entrada):
+    inventario = datos["inventario"]
+    print(f"Inventario (lista ordenada A-Z): {inventario if inventario else 'vacío'}  {len(inventario)}/{CAPACIDAD_MAXIMA}")
+    que = leer_numero("1 = guardar un objeto, 2 = buscar un objeto, 0 = volver: ", 0, 2, entrada)
+    if que == 1:
+        objeto = elegir_de_lista("¿Qué objeto guardas?", OBJETOS_DEL_JUEGO, entrada)
+        if objeto is not None:
+            if objeto in inventario:
+                print(f"Ya tienes '{objeto}'.")
+                return
+            _, mensaje = agregar_objeto(inventario, objeto)
+            print(mensaje, "Ahora:", inventario)
+    elif que == 2:
+        nombre = leer_texto("¿Qué objeto buscas? (nombre completo): ", entrada)
+        if nombre is None:
+            return
+        indice_b, comp_b = busqueda_binaria(inventario, nombre)
+        indice_l, comp_l = busqueda_lineal(inventario, nombre)
+        donde = f"está en la posición {indice_b}" if indice_b is not None else "no está"
+        print(f"'{nombre}' {donde}.")
+        print(f"  Búsqueda binaria: {comp_b} comparaciones (parte la lista a la mitad, O(log n))")
+        print(f"  Búsqueda lineal:  {comp_l} comparaciones (revisa uno por uno, O(n))")
+
+
+def ver_ranking(datos, entrada):
+    partidas, mensaje = ranking.cargar_ranking()
+    if mensaje:
+        print(mensaje)
+    if not partidas:
+        print("Todavía no hay partidas guardadas. Juega una partida o agrega una de prueba.")
+    else:
+        por_insercion, comp_i = ranking.ordenar_insercion(partidas)
+        por_mezcla, comp_m = ranking.ordenar_mezcla(partidas)
+        for lugar, p in enumerate(por_insercion, start=1):
+            print(f"  {lugar}. {p['nombre']:12s} fama {p['fama']:3d}  tiempo {ranking.tiempo_texto(p['segundos'])}"
+                  f"  {'ganó' if p['gano'] else 'perdió'}")
+        print(f"Inserción: {comp_i} comparaciones · Mezcla (merge sort): {comp_m} comparaciones · "
+              f"mismo orden: {por_insercion == por_mezcla}")
+    if leer_numero("¿Agregar una partida de prueba? (1 = sí, 0 = no): ", 0, 1, entrada) == 1:
+        fama_nueva = leer_numero("Fama (0 a 999): ", 0, 999, entrada)
+        segundos = leer_numero("Tiempo en segundos (1 a 36000): ", 1, 36000, entrada)
+        if fama_nueva is None or segundos is None:
+            return
+        nombre = f"Prueba {len(partidas) + 1}"
+        ordenado, posicion, comparaciones = ranking.agregar_partida(partidas, nombre, fama_nueva, segundos, False)
+        _, aviso = ranking.guardar_ranking(ordenado)
+        print(f"'{nombre}' quedó en el lugar {posicion} de {len(ordenado)} ({comparaciones} comparaciones). {aviso}")
+
+
+def duelo_texto(datos, entrada):
+    inventario = datos["inventario"]
+    duelo = combate.crear_duelo(100)
+    print("¡Vic Flash te alcanzó! Se juega por turnos con una COLA:", list(duelo["turnos"]))
+    while duelo["resultado"] is None:
+        print(f"\nÁnimo de Luna {duelo['animo']}/{combate.ANIMO_MAXIMO} · batería de Vic {duelo['bateria']}"
+              f" · cola: {list(duelo['turnos'])}")
+        for numero, texto in combate.OPCIONES.items():
+            print(f"  {numero}. {texto}")
+        opcion = leer_numero("¿Qué haces? (1 a 4): ", 1, 4, entrada)
+        if opcion is None or opcion == 4:
+            print("Huiste del duelo. (En el juego huyes a una sala vecina del grafo.)")
+            return
+        objeto = None
+        if opcion == 2:
+            if not inventario:
+                print("Tu inventario está vacío. Guarda algo con la opción 13.")
+                continue
+            objeto = elegir_de_lista("¿Qué objeto usas?", inventario, entrada)
+            if objeto is None:
+                continue
+        duelo["registro"].clear()               # solo se muestran los mensajes de esta ronda
+        combate.jugar_ronda(duelo, opcion, inventario, objeto)
+        for texto in duelo["registro"]:
+            print("  >", texto)
+    print("¡Ganaste el duelo!" if duelo["resultado"] == "gano" else "Perdiste el duelo: Vic tiene su foto.")
+
+
+OBJETOS_DEL_JUEGO = ["Cable de micrófono", "Estuche de maquillaje", "Gafas de sol", "Micrófono de Luna",
+                     "Pase backstage", "Peluca Dorada"]
+
 OPCIONES = [
     ("Ver el mapa (lista de adyacencia)", ver_mapa),
     ("Ruta más corta entre dos salas (BFS)", ruta_bfs),
@@ -234,12 +318,16 @@ OPCIONES = [
     ("Resumen y filtro del estado", resumen),
     ("Eliminar una clave del estado", eliminar),
     ("Deshacer cambios (pila)", deshacer),
+    ("Inventario: guardar y buscar (binaria vs lineal)", inventario_y_busqueda),
+    ("Ranking: ver y agregar (inserción vs mezcla)", ver_ranking),
+    ("Duelo contra Vic por turnos (cola)", duelo_texto),
 ]
 
 
 def ejecutar(entrada=input):
     grafo, _, objetos, _ = crear_mundo()
-    datos = {"grafo": grafo, "estado": crear_estado_mundo(objetos), "misiones": crear_arbol_misiones(), "historial": []}
+    datos = {"grafo": grafo, "estado": crear_estado_mundo(objetos), "misiones": crear_arbol_misiones(), "historial": [],
+             "inventario": []}
     print("=== Doble Vida: Luna Rivera · menú de consola ===")
     while True:
         print()

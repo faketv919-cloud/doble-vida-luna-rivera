@@ -8,7 +8,9 @@ digraph integracion {
   vic [label="ARBOL DE DECISION\nVic Flash (vic.py)", fillcolor="#ffd1e6"];
   pila [label="PILA historial\nZ / X deshacen", fillcolor="#d6f1ff"];
   cola [label="COLA de eventos\n(eventos.py)", fillcolor="#d6f1ff"];
-  lista [label="LISTA inventario", fillcolor="#e5f4e4"];
+  lista [label="LISTA ORDENADA inventario\nbusqueda binaria", fillcolor="#e5f4e4"];
+  turnos [label="COLA de turnos\nduelo (combate.py)", fillcolor="#d6f1ff"];
+  rank [label="ORDENAMIENTO ranking\ninsercion / mezcla", fillcolor="#ffe8b3"];
   rec [label="RECURSION\nbackstage (mazmorra.py)", fillcolor="#e5f4e4"];
   rec -> grafo [label="agrega 7 salas"];
   lista -> dic [label="el Pase abre\nla puerta"];
@@ -17,7 +19,11 @@ digraph integracion {
   arbol -> dic [label="completar mision activa a Vic\ny abre el Escenario"];
   dic -> vic [label="forma de Mia, bateria,\nchisme"];
   grafo -> vic [label="BFS: pista (distancia)\ny persecucion"];
-  vic -> dic [label="foto = -1 corazon"];
+  vic -> turnos [label="decide 'fotos':\nempieza el duelo"];
+  turnos -> lista [label="usar objeto /\nmicrofono"];
+  turnos -> dic [label="perder = -1 corazon\nganar = +fama"];
+  turnos -> grafo [label="huir a una\nsala vecina"];
+  arbol -> rank [label="fama total\n(postorden)"];
   cola -> dic [label="eventos cambian\nbateria, fama, chisme"];
   pila -> dic [label="deshacer restaura\nclaves y objetos"];
   pila -> cola [label="el evento vuelve\nal frente"];
